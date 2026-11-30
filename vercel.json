@@ -19,6 +19,11 @@
       "source": "/timeline",
       "destination": "/path",
       "permanent": false
+    },
+    {
+      "source": "/projects",
+      "destination": "/",
+      "permanent": false
     }
   ]
 }

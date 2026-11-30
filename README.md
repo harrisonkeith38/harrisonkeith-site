@@ -9,8 +9,9 @@ Harrison Keith's personal site. Static [Astro](https://astro.build) site with Ta
 | `/` | Name, short intro, LinkedIn, headshot | `src/pages/index.astro` |
 | `/path` | My Path: timeline with the year pinned while scrolling | `src/data/milestones.ts` |
 | `/brand` | Logo, color, type, materials, topography, icons | `src/pages/brand.astro` |
-| `/projects` | My Projects: hobby projects | `src/data/projects.ts` |
 | (404) | Not-found page | `src/pages/404.astro` |
+
+My Projects is hidden: rename `src/pages/_projects.astro` back to `projects.astro`, restore its nav link in `Header.astro` and remove its redirect.
 
 My Interests is hidden: rename `src/pages/_interests.astro` back to `interests.astro`, restore its nav link in `Header.astro` and remove its redirect.
 
