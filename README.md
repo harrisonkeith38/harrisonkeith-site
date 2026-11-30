@@ -9,6 +9,7 @@ Harrison Keith's personal site. Static [Astro](https://astro.build) site with Ta
 | `/` | Name, short intro, LinkedIn, headshot | `src/pages/index.astro` |
 | `/path` | My Path: timeline with the year pinned while scrolling | `src/data/milestones.ts` |
 | `/brand` | Logo, color, type, materials, topography, icons | `src/pages/brand.astro` |
+| `/contact` | Photo, school email, LinkedIn, résumé request, location | `src/pages/contact.astro` |
 | (404) | Not-found page | `src/pages/404.astro` |
 
 My Projects is hidden: rename `src/pages/_projects.astro` back to `projects.astro`, restore its nav link in `Header.astro` and remove its redirect.
@@ -41,6 +42,6 @@ npm run build
 
 ## Publishing
 
-Work on a branch, review the Vercel preview, then merge into `main`, which deploys to the live site. Contact is LinkedIn only until mail is set up for the domain.
+Work on a branch, review the Vercel preview, then merge into `main`, which deploys to the live site. Contact is LinkedIn and the school email on `/contact`. Replace the school address (it may end after May 2027) once mail is set up for the domain.
 
 Content rule: never add accomplishments, dates or roles that Harrison hasn't confirmed.
