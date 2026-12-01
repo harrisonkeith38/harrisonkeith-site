@@ -2,9 +2,8 @@
    so with the mode off the page is exactly the original. Palette comes from the Ego brand kit. */
 :root { --vd-void:#050605; --vd-surface:#0a0b0a; --vd-volt:#7cff3a; --vd-violet:#8d2bd1; --vd-flare:#ff173d; --vd-bone:#e7dcc2; }
 
-/* hidden until the easter egg is found */
-.hk-brand-mode-control { display: none; }
-html.hk-vd-unlocked .hk-brand-mode-control { display: block; }
+/* the switch is always shown, at the bottom of the page */
+.hk-brand-mode-control { display: block; }
 [data-vd-trigger] { touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; cursor: default; }
 
 /* original / voodoo pairs */
@@ -14,7 +13,7 @@ html[data-hk-brand-mode="voodoo"] .vd-v { display: var(--vd-display, block); }
 
 /* crops of the supplied lockup artwork */
 .vd-crop { width: 100%; max-width: 340px; background: #000 url('/brand-mode/assets/hk-voodoo-name-lockup.svg') no-repeat; }
-.vd-crop-mark { aspect-ratio: 1.48; background-size: 208% auto; background-position: 54% 14%; }
+.vd-crop-mark { max-width: 320px; aspect-ratio: 1.48; background-size: 208% auto; background-position: 54% 14%; }
 .vd-crop-word { max-width: 100%; aspect-ratio: 4.9; background-size: 139% auto; background-position: 50% 72%; }
 
 /* the supplied artwork sits on black squares, so its edges fade into the panel */
@@ -120,3 +119,24 @@ html[data-hk-brand-mode="voodoo"] main h2 { font-size: 2rem; line-height: 1.05; 
 @media (max-width: 42rem) {
   .hk-brand-mode-control { position: static; width: 11.5rem; margin: 2.5rem auto 0; }
 }
+
+/* Same-size rule: every box keeps exactly the dimensions it has in the original mode, so nothing jumps. */
+.vd-lockup { width: auto; max-width: 100%; height: auto; max-height: 220px; }
+/* headings: larger lettering inside the original line box */
+html[data-hk-brand-mode="voodoo"] main h1 { line-height: 2.34375rem; }
+@media (min-width: 40em) { html[data-hk-brand-mode="voodoo"] main h1 { line-height: 3rem; } }
+html[data-hk-brand-mode="voodoo"] main h2 { line-height: 1.75rem; }
+html[data-hk-brand-mode="voodoo"] .vd-display { font-size: 2.1rem; line-height: 2rem; }
+@media (min-width: 40em) { html[data-hk-brand-mode="voodoo"] .vd-display { font-size: 2.6rem; line-height: 2.25rem; } }
+/* footer logo: bigger artwork that rises into the footer padding instead of making the footer taller */
+html[data-hk-brand-mode="voodoo"] footer img.vd-fade { width: auto; max-width: none; height: 120px; margin-top: -53px; }
+
+/* lightning flash while switching */
+html.vd-flashing *, html.vd-flashing *::before, html.vd-flashing *::after { transition: none !important; }
+.vd-bolt { position: fixed; inset: 0; z-index: 3000; pointer-events: none; opacity: 0;
+  background: radial-gradient(ellipse at 50% 35%, rgb(255 255 255 / .85), rgb(124 255 58 / .45) 45%, rgb(141 43 209 / .35)); }
+
+/* the page must stay where the switch puts it */
+html { overflow-anchor: none; }
+
+html[data-hk-brand-mode="voodoo"] .vd-linkedin { line-height: 1.5rem; }

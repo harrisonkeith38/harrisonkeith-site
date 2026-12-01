@@ -39,7 +39,8 @@ const voodooColors = [
   { name: 'Toxic Green', hex: '#7CFF3A', ink: '#050605', wide: '' },
   { name: 'Deep Violet', hex: '#8D2BD1', ink: '#E7DCC2', wide: '' },
   { name: 'Signal Red', hex: '#FF173D', ink: '#050605', wide: '' },
-  { name: 'Bone', hex: '#E7DCC2', ink: '#050605', wide: 'col-span-2 md:col-span-2' },
+  { name: 'Bone', hex: '#E7DCC2', ink: '#050605', wide: '' },
+  { name: 'Mist', hex: '#CBB4E5', ink: '#050605', wide: '' },
 ];
 const voodooMaterials = [
   { name: 'Matte black field', cls: 'vd-mat-void' },
@@ -60,10 +61,10 @@ const h2 = 'font-display font-bold text-xl uppercase border-t border-carbon pt-5
     <section>
       <h2 class={h2}>Logo</h2>
       <div class="grid gap-4 md:grid-cols-2">
-        <figure class="bg-chalk border border-concrete p-5 flex flex-col gap-4">
+        <figure class="bg-chalk border border-concrete p-5 flex flex-col gap-4" data-vd-trigger>
           <figcaption class="font-technical text-[10px] uppercase font-bold">Mark</figcaption>
           <div class="vd-o flex-1 flex items-center justify-center min-h-[220px]">
-            <img src="/brand/hk-mark.png" alt="HK mark" width="456" height="182" class="w-full max-w-[340px] h-auto" data-vd-trigger />
+            <img src="/brand/hk-mark.png" alt="HK mark" width="456" height="182" class="w-full max-w-[340px] h-auto" />
           </div>
           <div class="vd-v flex-1 items-center justify-center min-h-[220px]" style="--vd-display:flex">
             <div class="vd-crop vd-crop-mark" role="img" aria-label="HK mark in bone"></div>
@@ -84,7 +85,7 @@ const h2 = 'font-display font-bold text-xl uppercase border-t border-carbon pt-5
             <img src="/brand/hk-lockup.png" alt="Stacked lockup: HK mark, name and stripes" width="847" height="321" class="w-full max-w-[400px] h-auto" />
           </div>
           <div class="vd-v flex-1 items-center justify-center min-h-[220px]" style="--vd-display:flex">
-            <img src="/brand-mode/assets/hk-voodoo-name-lockup.svg" alt="Stacked lockup in bone lettering" width="800" height="620" class="vd-fade w-full max-w-[400px] h-auto" loading="lazy" />
+            <img src="/brand-mode/assets/hk-voodoo-name-lockup.svg" alt="Stacked lockup in bone lettering" width="800" height="620" class="vd-fade vd-lockup" loading="lazy" />
           </div>
         </figure>
         <figure class="bg-chalk border border-concrete p-5 flex flex-col gap-4">
@@ -95,7 +96,7 @@ const h2 = 'font-display font-bold text-xl uppercase border-t border-carbon pt-5
             </div>
           </div>
           <div class="vd-v flex-1 items-center justify-center min-h-[220px]" style="--vd-display:flex">
-            <img src="/brand-mode/assets/hk-voodoo-bat-lockup.svg" alt="Lockup with the skeletal bat" width="800" height="620" class="vd-fade w-full max-w-[400px] h-auto" loading="lazy" />
+            <img src="/brand-mode/assets/hk-voodoo-bat-lockup.svg" alt="Lockup with the skeletal bat" width="800" height="620" class="vd-fade vd-lockup" loading="lazy" />
           </div>
         </figure>
       </div>
@@ -123,13 +124,17 @@ const h2 = 'font-display font-bold text-xl uppercase border-t border-carbon pt-5
       <h2 class={h2}>Type</h2>
       <ul class="space-y-4">
         {type.map((t, i) => (
-          <li class="bg-chalk border border-concrete p-6 space-y-3 overflow-hidden">
+          <li class={`bg-chalk border border-concrete p-6 overflow-hidden ${i === 0 ? '' : 'space-y-3'}`}>
             {i === 0 ? (
               <>
-                <p class="vd-o font-technical text-[10px] uppercase">{t.role}: {t.face}</p>
-                <p class="vd-v font-technical text-[10px] uppercase">Headlines: Handmade Spectral</p>
-                <p class={`vd-o ${t.cls}`}>Harrison Keith</p>
-                <p class="vd-v vd-display text-3xl sm:text-5xl">Harrison Keith</p>
+                <div class="vd-o space-y-3">
+                  <p class="font-technical text-[10px] uppercase">{t.role}: {t.face}</p>
+                  <p class={t.cls}>Harrison Keith</p>
+                </div>
+                <div class="vd-v space-y-3">
+                  <p class="font-technical text-[10px] uppercase">Headlines: Handmade Spectral</p>
+                  <p class="vd-display">Harrison Keith</p>
+                </div>
               </>
             ) : (
               <>
