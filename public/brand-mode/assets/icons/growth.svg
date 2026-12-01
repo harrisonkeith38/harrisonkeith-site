@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" role="img" aria-labelledby="title">
+  <title id="title">Voodoo growth and momentum</title>
+  <g stroke="#7CFF3A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 40h34M9 35l9-10 8 5 13-19"/>
+    <path d="M32 11h7v7"/>
+    <circle cx="9" cy="35" r="2" fill="#7CFF3A"/><circle cx="18" cy="25" r="2" fill="#7CFF3A"/>
+    <circle cx="26" cy="30" r="2" fill="#7CFF3A"/>
+  </g>
+  <path d="M13 32h4m5-5h4m6-8h4" stroke="#8D2BD1" stroke-width="2" stroke-linecap="round"/>
+  <path d="m37 7-4 7h4l-3 7 8-9h-4l3-5Z" fill="#FF173D"/>
+</svg>

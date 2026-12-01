@@ -43,6 +43,7 @@ const shareImage = new URL('/og.png', Astro.site);
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Harrison Keith's headshot beside the HK logo" />
     <meta name="twitter:card" content="summary_large_image" />
+    <slot name="head" />
   </head>
   <body class="min-h-screen flex flex-col text-carbon font-sans bg-topography">
     <Header />

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 620" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="title desc">
+  <title id="title">Fitted provisional Harrison Keith stacked lockup</title>
+  <desc id="desc">Forward-slanted HK above a width-constrained Harrison Keith wordmark and yellow, red, and blue signature stripes.</desc>
+  <g fill="#141414" transform="translate(180 40) skewX(-12) translate(28 0)">
+    <path d="M8 20h58v75h76V20h58v200h-58v-77H66v77H8V20Z"/>
+    <path d="M230 20h58v78l66-78h68l-84 96 88 104h-72l-66-83v83h-58V20Z"/>
+  </g>
+  <text x="400" y="410" fill="#141414" text-anchor="middle" font-family="GT America Extended, Arial Black, Arial, sans-serif" font-size="58" font-weight="400" letter-spacing="8" textLength="560" lengthAdjust="spacingAndGlyphs">HARRISON KEITH</text>
+  <g transform="translate(250 485) skewX(-12) translate(4 0)">
+    <rect width="92" height="14" fill="#E4BD25"/>
+    <rect x="104" width="92" height="14" fill="#B74438"/>
+    <rect x="208" width="92" height="14" fill="#438CA9"/>
+  </g>
+</svg>

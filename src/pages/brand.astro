@@ -33,10 +33,27 @@ const icons = [
   { name: 'Insight', file: 'insight' },
   { name: 'Growth', file: 'growth' },
 ];
+// Voodoo mode (hidden): every original asset has a counterpart that swaps in when the mode is on.
+const voodooColors = [
+  { name: 'Void', hex: '#050605', ink: '#E7DCC2', wide: '' },
+  { name: 'Toxic Green', hex: '#7CFF3A', ink: '#050605', wide: '' },
+  { name: 'Deep Violet', hex: '#8D2BD1', ink: '#E7DCC2', wide: '' },
+  { name: 'Signal Red', hex: '#FF173D', ink: '#050605', wide: '' },
+  { name: 'Bone', hex: '#E7DCC2', ink: '#050605', wide: 'col-span-2 md:col-span-2' },
+];
+const voodooMaterials = [
+  { name: 'Matte black field', cls: 'vd-mat-void' },
+  { name: 'Spectral mist', cls: 'vd-mat-mist' },
+  { name: 'Bone rule', cls: 'vd-mat-bone' },
+];
 const h2 = 'font-display font-bold text-xl uppercase border-t border-carbon pt-5 mb-6';
 ---
 
 <Layout title="My Brand · Harrison Keith">
+  <Fragment slot="head">
+    <link rel="stylesheet" href="/brand-mode/voodoo-brand-layer.css" />
+    <link rel="stylesheet" href="/brand-mode/voodoo-site.css" />
+  </Fragment>
   <div class="max-w-6xl mx-auto w-full px-6 pt-14 space-y-16">
     <PageHeading title="My Brand" />
 
@@ -45,28 +62,40 @@ const h2 = 'font-display font-bold text-xl uppercase border-t border-carbon pt-5
       <div class="grid gap-4 md:grid-cols-2">
         <figure class="bg-chalk border border-concrete p-5 flex flex-col gap-4">
           <figcaption class="font-technical text-[10px] uppercase font-bold">Mark</figcaption>
-          <div class="flex-1 flex items-center justify-center min-h-[220px]">
-            <img src="/brand/hk-mark.png" alt="HK mark" width="456" height="182" class="w-full max-w-[340px] h-auto" />
+          <div class="vd-o flex-1 flex items-center justify-center min-h-[220px]">
+            <img src="/brand/hk-mark.png" alt="HK mark" width="456" height="182" class="w-full max-w-[340px] h-auto" data-vd-trigger />
+          </div>
+          <div class="vd-v flex-1 items-center justify-center min-h-[220px]" style="--vd-display:flex">
+            <div class="vd-crop vd-crop-mark" role="img" aria-label="HK mark in bone"></div>
           </div>
         </figure>
         <figure class="bg-chalk border border-concrete p-5 flex flex-col gap-4">
           <figcaption class="font-technical text-[10px] uppercase font-bold">Wordmark</figcaption>
-          <div class="flex-1 flex items-center justify-center min-h-[220px]">
+          <div class="vd-o flex-1 flex items-center justify-center min-h-[220px]">
             <img src="/brand/hk-wordmark.png" alt="Harrison Keith wordmark" width="847" height="46" class="w-full h-auto" />
+          </div>
+          <div class="vd-v flex-1 items-center justify-center min-h-[220px]" style="--vd-display:flex">
+            <div class="vd-crop vd-crop-word" role="img" aria-label="Harrison Keith wordmark in bone lettering"></div>
           </div>
         </figure>
         <figure class="bg-chalk border border-concrete p-5 flex flex-col gap-4">
           <figcaption class="font-technical text-[10px] uppercase font-bold">Stacked lockup</figcaption>
-          <div class="flex-1 flex items-center justify-center min-h-[220px]">
+          <div class="vd-o flex-1 flex items-center justify-center min-h-[220px]">
             <img src="/brand/hk-lockup.png" alt="Stacked lockup: HK mark, name and stripes" width="847" height="321" class="w-full max-w-[400px] h-auto" />
+          </div>
+          <div class="vd-v flex-1 items-center justify-center min-h-[220px]" style="--vd-display:flex">
+            <img src="/brand-mode/assets/hk-voodoo-name-lockup.svg" alt="Stacked lockup in bone lettering" width="800" height="620" class="vd-fade w-full max-w-[400px] h-auto" loading="lazy" />
           </div>
         </figure>
         <figure class="bg-chalk border border-concrete p-5 flex flex-col gap-4">
           <figcaption class="font-technical text-[10px] uppercase font-bold">Side-by-side lockup</figcaption>
-          <div class="flex-1 flex items-center justify-center min-h-[220px]">
+          <div class="vd-o flex-1 flex items-center justify-center min-h-[220px]">
             <div role="img" aria-label="Side-by-side lockup: HK mark beside the name and stripes" class="w-full">
               <LockupSide fluid />
             </div>
+          </div>
+          <div class="vd-v flex-1 items-center justify-center min-h-[220px]" style="--vd-display:flex">
+            <img src="/brand-mode/assets/hk-voodoo-bat-lockup.svg" alt="Lockup with the skeletal bat" width="800" height="620" class="vd-fade w-full max-w-[400px] h-auto" loading="lazy" />
           </div>
         </figure>
       </div>
@@ -74,9 +103,16 @@ const h2 = 'font-display font-bold text-xl uppercase border-t border-carbon pt-5
 
     <section>
       <h2 class={h2}>Color</h2>
-      <ul class="grid grid-cols-2 md:grid-cols-3 gap-4">
+      <ul class="vd-o grid grid-cols-2 md:grid-cols-3 gap-4">
         {colors.map((c) => (
           <li class={`h-36 sm:h-44 flex items-end p-4 border border-concrete ${c.ink}`} style={`background:${c.hex}`}>
+            <p class="font-display font-extrabold uppercase text-xs min-[360px]:text-base sm:text-xl leading-tight">{c.name}</p>
+          </li>
+        ))}
+      </ul>
+      <ul class="vd-v grid-cols-2 md:grid-cols-3 gap-4" style="--vd-display:grid">
+        {voodooColors.map((c) => (
+          <li class={`h-36 sm:h-44 flex items-end p-4 border border-concrete ${c.wide}`} style={`background:${c.hex};color:${c.ink}`}>
             <p class="font-display font-extrabold uppercase text-xs min-[360px]:text-base sm:text-xl leading-tight">{c.name}</p>
           </li>
         ))}
@@ -86,10 +122,21 @@ const h2 = 'font-display font-bold text-xl uppercase border-t border-carbon pt-5
     <section>
       <h2 class={h2}>Type</h2>
       <ul class="space-y-4">
-        {type.map((t) => (
+        {type.map((t, i) => (
           <li class="bg-chalk border border-concrete p-6 space-y-3 overflow-hidden">
-            <p class="font-technical text-[10px] uppercase">{t.role}: {t.face}</p>
-            <p class={t.cls}>Harrison Keith</p>
+            {i === 0 ? (
+              <>
+                <p class="vd-o font-technical text-[10px] uppercase">{t.role}: {t.face}</p>
+                <p class="vd-v font-technical text-[10px] uppercase">Headlines: Handmade Spectral</p>
+                <p class={`vd-o ${t.cls}`}>Harrison Keith</p>
+                <p class="vd-v vd-display text-3xl sm:text-5xl">Harrison Keith</p>
+              </>
+            ) : (
+              <>
+                <p class="font-technical text-[10px] uppercase">{t.role}: {t.face}</p>
+                <p class={t.cls}>Harrison Keith</p>
+              </>
+            )}
           </li>
         ))}
       </ul>
@@ -97,10 +144,18 @@ const h2 = 'font-display font-bold text-xl uppercase border-t border-carbon pt-5
 
     <section>
       <h2 class={h2}>Materials</h2>
-      <ul class="grid gap-4 sm:grid-cols-3">
+      <ul class="vd-o grid gap-4 sm:grid-cols-3">
         {materials.map((m) => (
           <li class="bg-chalk border border-concrete">
             <img src={`/brand/kit/${m.file}`} alt="" width="800" height="800" loading="lazy" class="w-full h-48 object-cover" />
+            <p class="font-technical text-[10px] uppercase font-bold p-4">{m.name}</p>
+          </li>
+        ))}
+      </ul>
+      <ul class="vd-v gap-4 sm:grid-cols-3" style="--vd-display:grid">
+        {voodooMaterials.map((m) => (
+          <li class="bg-chalk border border-concrete">
+            <div class={`h-48 ${m.cls}`}></div>
             <p class="font-technical text-[10px] uppercase font-bold p-4">{m.name}</p>
           </li>
         ))}
@@ -109,7 +164,10 @@ const h2 = 'font-display font-bold text-xl uppercase border-t border-carbon pt-5
 
     <section>
       <h2 class={h2}>Topography</h2>
-      <div class="bg-chalk border border-concrete">
+      <div class="vd-v bg-chalk border border-concrete" style="--vd-display:block">
+        <div class="vd-contour h-72 sm:h-96" role="img" aria-label="Spectral contour lines"></div>
+      </div>
+      <div class="vd-o bg-chalk border border-concrete">
         <img src="/brand/kit/topography-display.svg" alt="Topographic contour lines" width="1600" height="1200" loading="lazy" class="w-full h-72 sm:h-96 object-cover" />
       </div>
     </section>
@@ -119,7 +177,8 @@ const h2 = 'font-display font-bold text-xl uppercase border-t border-carbon pt-5
       <ul class="grid grid-cols-2 sm:grid-cols-4 gap-4">
         {icons.map((i) => (
           <li class="bg-chalk border border-concrete flex flex-col items-center gap-4 px-2 py-7">
-            <Icon name={i.file} size={64} />
+            <span class="vd-o"><Icon name={i.file} size={64} /></span>
+            <img class="vd-v" style="--vd-display:block" src={`/brand-mode/assets/icons/${i.file}.svg`} alt="" width="64" height="64" loading="lazy" />
             <p class="font-technical text-[10px] uppercase font-bold text-center">{i.name}</p>
           </li>
         ))}
@@ -127,3 +186,6 @@ const h2 = 'font-display font-bold text-xl uppercase border-t border-carbon pt-5
     </section>
   </div>
 </Layout>
+
+<script is:inline src="/brand-mode/voodoo-brand-layer.js"></script>
+<script is:inline src="/brand-mode/voodoo-egg.js"></script>

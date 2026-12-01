@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" role="img" aria-labelledby="title">
+  <title id="title">Voodoo retail environment</title>
+  <g stroke="#7CFF3A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 18 12 7h24l4 11v4H8v-4Zm3 4v19h27V22M18 41V29h12v12"/>
+    <circle cx="12" cy="7" r="1.6" fill="#7CFF3A"/><circle cx="36" cy="7" r="1.6" fill="#7CFF3A"/>
+  </g>
+  <path d="M12 15h7m5 0h5m5 0h4" stroke="#8D2BD1" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

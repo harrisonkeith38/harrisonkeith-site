@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" role="img" aria-labelledby="title">
+  <title id="title">Voodoo activation and launch</title>
+  <g stroke="#7CFF3A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 31 8 40l9-4m19-20 4-8-8 4M16 32l16-16"/>
+    <path d="M9 25H5m16 14v4M9 36l-4 4"/>
+    <circle cx="16" cy="32" r="2" fill="#7CFF3A"/><circle cx="32" cy="16" r="2" fill="#7CFF3A"/>
+  </g>
+  <path d="m25 10-7 13h7l-5 15 14-18h-7l6-10Z" fill="#FF173D"/>
+  <path d="M14 16h7M28 32h7" stroke="#8D2BD1" stroke-width="2" stroke-linecap="round"/>
+</svg>
