@@ -118,9 +118,12 @@ const sized = (mark: string) => {
     .tabs a[aria-current='true'] { border-bottom-color: #b74438; }
     /* the tail runs from the open tile down to the panel it belongs to */
     .tabs a[aria-current='true']::after { content: ''; position: absolute; left: 50%; top: calc(100% + 6px); border: 12px solid transparent; border-top: 14px solid #b74438; border-bottom: 0; transform: translateX(-50%) skewX(12deg); }
-    .banner { gap: 0.5rem; padding: 1.1rem 1rem; }
+    /* a tighter banner on phones, so the entries start higher on the screen */
+    .banner { gap: 0.35rem; padding: 0.85rem 0.9rem; }
+    .banner h2 { font-size: clamp(0.95rem, 4.6vw, 1.25rem); }
+    .banner > p:last-child { font-size: 10px; }
     .banner + div { margin-top: 0.75rem; }
-    .creds { font-size: 0.9rem; line-height: 1.35; }
+    .creds { font-size: 0.85rem; line-height: 1.3; gap: 0.1rem; }
     .who { font-size: 0.62rem; font-weight: 700; text-transform: uppercase; color: #e4bd25; }
     .chapter { scroll-margin-top: 13rem; }
   }
