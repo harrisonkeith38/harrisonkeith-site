@@ -24,7 +24,7 @@ const size = { width: Math.round(width), height: Math.round(width / ratio) };
   <div class="entry">
     {!hideLogo && (
       <div class="logo">
-        <Image src={logo} alt="" width={size.width * 2} height={size.height * 2} style={`width:${size.width}px;height:${size.height}px`} />
+        <Image src={logo} alt="" width={size.width * 2} height={size.height * 2} style={`--w:${size.width}px;--h:${size.height}px`} />
       </div>
     )}
     <div class="min-w-0 space-y-1">
@@ -46,9 +46,16 @@ const size = { width: Math.round(width), height: Math.round(width / ratio) };
   /* Logo floats free: above the text on narrow cards, beside it when there is room. */
   .entry { display: flex; flex-direction: column; gap: 0.75rem; }
   .logo { display: flex; align-items: center; height: 5.5rem; }
+  .logo :global(img) { width: var(--w); height: var(--h); }
   /* beside the text as soon as there is room, which roughly halves the card height */
   @container (min-width: 21rem) {
     .entry { flex-direction: row; align-items: center; gap: 1rem; }
     .logo { width: 6.5rem; flex: none; justify-content: center; }
+  }
+  /* phones: always beside the text, with a smaller logo that keeps its proportions */
+  @media (max-width: 47.99em) {
+    .entry { flex-direction: row; align-items: center; gap: 0.85rem; }
+    .logo { width: 4.6rem; height: auto; flex: none; justify-content: center; }
+    .logo :global(img) { width: auto; max-width: 100%; max-height: 4.4rem; height: auto; aspect-ratio: var(--w) / var(--h); }
   }
 </style>
