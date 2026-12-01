@@ -17,7 +17,7 @@ export interface Milestone {
 export const chapters = [
   { id: 'wchs', short: 'WCHS', name: 'Woodford County High School', headline: 'High School', credentials: [], place: 'Versailles, Kentucky', from: 2013, to: 2017, mark: 'woodford-yellowjacket', accent: '#E4BD25', carry: '' },
   { id: 'uk', short: 'UK', name: 'University of Kentucky', headline: 'Undergraduate Studies', credentials: ['BBA, Business Management', 'BBA, Marketing'], place: 'Lexington, Kentucky', from: 2017, to: 2021, mark: 'uk', accent: '#438CA9', carry: '' },
-  { id: 'army', short: 'Army', name: 'United States Army', headline: 'Military Service', credentials: ['Commissioned Logistics Officer'], place: 'Fort Campbell, Kentucky', from: 2021, to: 2025, mark: 'us-army', accent: '#B74438', carry: '' },
+  { id: 'army', short: 'Army', name: 'United States Army', headline: 'Military Service', credentials: ['Logistics Officer'], place: 'Fort Campbell, Kentucky', from: 2021, to: 2025, mark: 'us-army', accent: '#B74438', carry: '' },
   { id: 'tx', short: 'Texas', name: 'University of Texas', headline: 'Graduate Studies', credentials: ['MBA, Management Science and Quantitative Methods (STEM)', 'Focus in Brand Management and Strategy'], place: 'Austin, Texas', from: 2025, to: 2027, mark: 'ut-longhorn', accent: '#E4BD25', carry: '' },
 ];
 
@@ -30,10 +30,10 @@ export const milestones: Milestone[] = [
   { chapter: 'army', year: '2024 – 2025', title: '101st Airborne Division', subtitle: 'Director of Operations', location: 'Fort Campbell, KY', description: '2024 – 2025', mark: '101st-airborne', details: [], need: [] },
   { chapter: 'army', year: '2022 – 2024', title: '101st Airborne Division', subtitle: 'Logistics Operations Manager', location: 'Fort Campbell, KY', description: '2022 – 2024', mark: 'platoon-emblem', details: [], need: [] },
   { chapter: 'army', year: '2022', title: 'Army Logistics University', subtitle: 'Transportation Basic Officer Leadership Course', location: 'Fort Lee, VA', description: '', mark: 'transportation-corps', details: [], need: [] },
-  { chapter: 'army', year: '2021 – 2022', title: 'Officer Candidate School', subtitle: 'Commission as Logistics Officer', location: 'Fort Benning, GA', description: 'Commissioned into the U.S. Army Transportation Corps.', mark: 'ocs', details: [], need: ['What OCS was like'] },
-  { chapter: 'uk', year: '2020 – 2021', title: 'Big Ass Fans', subtitle: 'Procurement Intern', location: 'Lexington, KY', description: 'Worked as a buyer on the supply chain team.', mark: 'big-ass-fans', details: [], need: ['One accomplishment'] },
+  { chapter: 'army', year: '2021 – 2022', title: 'Officer Candidate School', subtitle: 'Commissioned as a Logistics Officer', location: 'Fort Benning, GA', description: 'Commissioned into the U.S. Army Transportation Corps.', mark: 'ocs', details: [], need: ['What OCS was like'] },
+  { chapter: 'uk', year: '2020 – 2021', title: 'Big Ass Fans', subtitle: 'Supply Chain Intern', location: 'Lexington, KY', description: 'Worked as a buyer on the supply chain team.', mark: 'big-ass-fans', details: [], need: ['One accomplishment'] },
   { chapter: 'uk', year: '2019 – 2020', title: 'Greek Sing Philanthropy', subtitle: 'Overall Chair', location: 'Lexington, KY', description: 'Chaired Greek Sing, benefiting Make-A-Wish.', mark: 'make-a-wish', details: [], need: ['Amount raised'] },
-  { chapter: 'uk', year: '2018 – 2020', title: 'Interfraternity Council', subtitle: 'President\nVP of Finance', location: 'Lexington, KY', description: 'Led the council and founded the UK IFC Endowment Fund.', mark: 'uk-ifc', details: ['Elected president of UK IFC', 'Founded the UK IFC Endowment Fund'], need: ['Amount raised or members led', 'Photo'] },
+  { chapter: 'uk', year: '2018 – 2020', title: 'Interfraternity Council', subtitle: 'President, 2019 – 2020\nVP of Finance, 2018 – 2019', location: 'Lexington, KY', description: 'Led the council and founded the UK IFC Endowment Fund.', mark: 'uk-ifc', details: ['Elected president of UK IFC', 'Founded the UK IFC Endowment Fund'], need: ['Amount raised or members led', 'Photo'] },
   { list: ['Varsity baseball', 'Varsity golf', 'Varsity cross country', 'Superintendents Advisory Council', 'DECA', 'FBLA', 'School news', 'Handbell Choir'], chapter: 'wchs', year: '2013 – 2017', title: 'Athletics & Activities', subtitle: '', location: 'Versailles, KY', description: 'Graduated from high school in Versailles.', mark: 'woodford-yellowjacket', details: [], need: ['Photo'] },
 ];
 

@@ -54,7 +54,7 @@ const sized = (mark: string) => {
             {c.credentials.map((x) => <li>{x}</li>)}
           </ul>}
           <p class="font-technical text-[11px] uppercase font-bold">
-            {c.place} <span class="mx-2" aria-hidden="true">/</span> {c.from} – {c.to}
+            {c.place} <span class="mx-2" aria-hidden="true">/</span> <span class="whitespace-nowrap">{c.from} – {c.to}</span>
           </p>
         </header>
         <div class:list={['grid gap-3 mt-3', inChapter(c.id).length === 3 ? 'md:grid-cols-3' : inChapter(c.id).length > 1 ? 'md:grid-cols-2' : '']}>
