@@ -45,3 +45,7 @@ npm run build
 Work on a branch, review the Vercel preview, then merge into `main`, which deploys to the live site. Contact is LinkedIn and the school email on `/contact`. Replace the school address (it may end after May 2027) once mail is set up for the domain.
 
 Content rule: never add accomplishments, dates or roles that Harrison hasn't confirmed.
+
+## Planned
+
+- On `/contact`, replace "Request résumé" with "Download résumé", using a separate, less detailed public copy that Harrison approves first. No phone number, clearance or unpublished work. Until then, no résumé file goes in this repository.
