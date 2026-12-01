@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" role="img" aria-labelledby="title">
+  <title id="title">Voodoo running, health and wellness</title>
+  <g stroke="#7CFF3A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="28" cy="7" r="3"/>
+    <path d="M24 13 19 23l7 6-4 10M19 23l-8 10H4M24 13h-8l-6 6m15-6 7 7 8-6"/>
+    <circle cx="19" cy="23" r="1.8" fill="#7CFF3A"/><circle cx="26" cy="29" r="1.8" fill="#7CFF3A"/>
+  </g>
+  <path d="M12 42h27M12 46h27" stroke="#8D2BD1" stroke-width="2" stroke-linecap="round"/>
+  <path d="m36 35-4 7h4l-3 6 8-8h-4l3-5Z" fill="#FF173D"/>
+</svg>

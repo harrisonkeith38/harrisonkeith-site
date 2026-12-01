@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" role="img" aria-labelledby="title">
+  <title id="title">Voodoo communication</title>
+  <g stroke="#7CFF3A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 8h34v25H23l-10 8v-8H7V8Z"/>
+    <circle cx="7" cy="8" r="1.5" fill="#7CFF3A"/><circle cx="41" cy="8" r="1.5" fill="#7CFF3A"/>
+  </g>
+  <path d="M14 17h19M14 24h14" stroke="#8D2BD1" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="m34 20-4 7h4l-3 7 8-9h-4l3-5Z" fill="#FF173D"/>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" role="img" aria-labelledby="title">
+  <title id="title">Voodoo front-facing skull</title>
+  <g stroke="#7CFF3A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M24 5C14 5 8 12 8 21c0 7 3 11 8 14v7h16v-7c5-3 8-7 8-14 0-9-6-16-16-16Z"/>
+    <path d="M16 42v-6m5 6v-7m6 7v-7m5 7v-6"/>
+  </g>
+  <path d="M13 21c0-4 3-7 7-7 3 0 5 2 5 5 0 4-3 7-7 7-3 0-5-2-5-5Zm22 0c0-4-3-7-7-7-3 0-5 2-5 5 0 4 3 7 7 7 3 0 5-2 5-5Z" fill="#8D2BD1"/>
+  <path d="m24 24-3 6h6l-3-6Z" fill="#8D2BD1"/>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" role="img" aria-labelledby="title">
+  <title id="title">Voodoo distribution network</title>
+  <g stroke="#8D2BD1" stroke-width="2" stroke-linecap="round">
+    <path d="M24 24 10 10m14 14 14-14M24 24 10 38m14-14 14 14"/>
+  </g>
+  <g stroke="#7CFF3A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 20h8v8h-8Z"/>
+    <path d="M6 6h8v8H6Zm28 0h8v8h-8ZM6 34h8v8H6Zm28 0h8v8h-8Z"/>
+    <circle cx="24" cy="24" r="2" fill="#7CFF3A"/>
+  </g>
+</svg>

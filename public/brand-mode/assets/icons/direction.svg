@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" role="img" aria-labelledby="title">
+  <title id="title">Voodoo direction and route</title>
+  <g stroke="#7CFF3A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 38h10l7-12h8l9-17"/>
+    <path d="m34 9 7 0-1 7"/>
+    <circle cx="7" cy="38" r="2" fill="#7CFF3A"/><circle cx="24" cy="26" r="2" fill="#7CFF3A"/>
+  </g>
+  <path d="M17 34h8M28 22h7" stroke="#8D2BD1" stroke-width="2" stroke-linecap="round"/>
+</svg>

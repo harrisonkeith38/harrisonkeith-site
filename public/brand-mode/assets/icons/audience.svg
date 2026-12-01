@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" role="img" aria-labelledby="title">
+  <title id="title">Voodoo audience and community</title>
+  <g stroke="#7CFF3A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 10c-4 0-7 3-7 7 0 3 1 5 3 6v4h8v-4c2-1 3-3 3-6 0-4-3-7-7-7Z"/>
+    <path d="M34 10c-4 0-7 3-7 7 0 3 1 5 3 6v4h8v-4c2-1 3-3 3-6 0-4-3-7-7-7Z"/>
+    <path d="M5 41c1-8 4-11 9-11s8 3 9 11m2 0c1-8 4-11 9-11s8 3 9 11"/>
+  </g>
+  <path d="M11 18h2m3 0h2m13 0h2m3 0h2" stroke="#8D2BD1" stroke-width="2" stroke-linecap="round"/>
+</svg>
