@@ -13,8 +13,8 @@ html[data-hk-brand-mode="voodoo"] .vd-v { display: var(--vd-display, block); }
 
 /* crops of the supplied lockup artwork */
 .vd-crop { width: 100%; max-width: 340px; background: #000 url('/brand-mode/assets/hk-voodoo-name-lockup.svg') no-repeat; }
-.vd-crop-mark { max-width: 320px; aspect-ratio: 1.48; background-size: 208% auto; background-position: 54% 14%; }
-.vd-crop-word { max-width: 100%; aspect-ratio: 4.9; background-size: 139% auto; background-position: 50% 72%; }
+.vd-crop-mark { max-width: 320px; aspect-ratio: 1.48; background-size: 227% auto; background-position: 50% 11.5%; }
+.vd-crop-word { max-width: 100%; aspect-ratio: 4.9; background-size: 139% auto; background-position: 50% 53.6%; }
 
 /* the supplied artwork sits on black squares, so its edges fade into the panel */
 .vd-fade, .vd-crop {
@@ -101,7 +101,7 @@ html[data-hk-brand-mode="voodoo"] main h2 { color: var(--vd-volt); border-color:
 /* header and footer pieces that the script swaps in */
 .vd-crop.vd-hdr-mark { width: auto; max-width: none; height: 2.5rem; aspect-ratio: 1.48; flex: none; }
 .vd-crop.vd-hdr-word { width: auto; max-width: none; height: 1.9rem; aspect-ratio: 4.9; flex: none; }
-html[data-hk-brand-mode="voodoo"] footer img.vd-fade, html[data-hk-brand-mode="voodoo"] header .vd-crop { mix-blend-mode: screen; }
+html[data-hk-brand-mode="voodoo"] .vd-footer-crop, html[data-hk-brand-mode="voodoo"] header .vd-crop { mix-blend-mode: screen; }
 html[data-hk-brand-mode="voodoo"] .vd-linkedin { color: var(--vd-volt); font-family: Trattatello, "Papyrus", fantasy; font-weight: 400; letter-spacing: .04em; font-size: 1.15em; text-transform: uppercase; }
 html[data-hk-brand-mode="voodoo"] .vd-linkedin:hover { color: var(--vd-flare); }
 
@@ -129,7 +129,7 @@ html[data-hk-brand-mode="voodoo"] main h2 { line-height: 1.75rem; }
 html[data-hk-brand-mode="voodoo"] .vd-display { font-size: 2.1rem; line-height: 2rem; }
 @media (min-width: 40em) { html[data-hk-brand-mode="voodoo"] .vd-display { font-size: 2.6rem; line-height: 2.25rem; } }
 /* footer logo: bigger artwork that rises into the footer padding instead of making the footer taller */
-html[data-hk-brand-mode="voodoo"] footer img.vd-fade { width: auto; max-width: none; height: 120px; margin-top: -53px; }
+html[data-hk-brand-mode="voodoo"] footer img[data-vd-orig-logo] { display: none; }
 
 /* lightning flash while switching */
 html.vd-flashing *, html.vd-flashing *::before, html.vd-flashing *::after { transition: none !important; }
@@ -173,3 +173,11 @@ html[data-hk-brand-mode="voodoo"] .vd-linkedin { line-height: 1.5rem; }
   background: linear-gradient(90deg, transparent, #8d2bd1 30%, #7cff3a 50%, #8d2bd1 70%, transparent);
 }
 .hk-brand-mode-control[data-mode="voodoo"] .hk-brand-mode-switch { border: 1px solid rgb(124 255 58 / .35); border-radius: 999px; background: #0a0b0a; transform: none; }
+
+/* ---- Option C lockups (v22): the content sits in the upper part of the 800 x 620 canvas, so the tiles,
+   footer and pill cut to the content instead of showing the empty lower part ---- */
+.vd-crop-stack { max-width: 392px; aspect-ratio: 1.786; background-size: 133.3% auto; background-position: 50% 18.3%; }
+.vd-crop-bat   { background-image: url('/brand-mode/assets/hk-voodoo-bat-lockup.svg'); max-width: 333px; aspect-ratio: 1.515; background-size: 133.3% auto; background-position: 50% 23.2%; }
+.vd-crop.vd-footer-crop { width: 176px; max-width: none; height: auto; margin-top: -31.54px; flex: none; }
+html:not([data-hk-brand-mode="voodoo"]) .vd-footer-crop { display: none; }
+.hk-brand-mode-switch__side--voodoo img { object-fit: cover; object-position: 50% 14%; }

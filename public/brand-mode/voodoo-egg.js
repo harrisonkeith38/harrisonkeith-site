@@ -12,6 +12,7 @@
   var footerLogo = document.querySelector('footer img[src="/brand/hk-lockup.png"]');
   var linked = document.querySelector('footer a[href*="linkedin.com"]');
   var saved = {};
+  var footerCrop = null;
   var typeRow = document.querySelector('main section:nth-of-type(3) ul li');
   var typeRowH = 0;
   // measured while the page is in its original look, so Voodoo can keep the same height
@@ -27,10 +28,13 @@
       saved.header = header.innerHTML;
       header.innerHTML = '<span aria-hidden="true" style="display:flex;align-items:center;gap:.5rem"><span class="vd-crop vd-crop-mark vd-hdr-mark"></span><span class="vd-crop vd-crop-word vd-hdr-word"></span></span>';
     }
-    if (footerLogo && saved.logo === undefined) {
-      saved.logo = [footerLogo.getAttribute('src'), footerLogo.getAttribute('width'), footerLogo.getAttribute('height'), footerLogo.className];
-      footerLogo.setAttribute('src', '/brand-mode/assets/hk-voodoo-name-lockup.svg');
-      footerLogo.className = 'vd-fade';
+    if (footerLogo && !footerCrop) {
+      footerLogo.setAttribute('data-vd-orig-logo', '');
+      footerCrop = document.createElement('div');
+      footerCrop.className = 'vd-crop vd-crop-stack vd-footer-crop';
+      footerCrop.setAttribute('role', 'img');
+      footerCrop.setAttribute('aria-label', 'Harrison Keith');
+      footerLogo.after(footerCrop);
     }
     if (linked && saved.link === undefined) {
       saved.link = linked.innerHTML;
@@ -41,10 +45,7 @@
   function voodooOff() {
     if (typeRow) typeRow.style.minHeight = '';
     if (header && saved.header !== undefined) { header.innerHTML = saved.header; saved.header = undefined; }
-    if (footerLogo && saved.logo !== undefined) {
-      footerLogo.setAttribute('src', saved.logo[0]); footerLogo.setAttribute('width', saved.logo[1]);
-      footerLogo.setAttribute('height', saved.logo[2]); footerLogo.className = saved.logo[3]; saved.logo = undefined;
-    }
+    if (footerCrop) { footerCrop.remove(); footerCrop = null; if (footerLogo) footerLogo.removeAttribute('data-vd-orig-logo'); }
     if (linked && saved.link !== undefined) { linked.innerHTML = saved.link; linked.classList.remove('vd-linkedin'); saved.link = undefined; }
   }
   window.addEventListener('hkbrandmodechange', function (e) { if (e.detail.mode === 'voodoo') voodooOn(); else voodooOff(); });
