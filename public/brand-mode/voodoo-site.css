@@ -49,7 +49,6 @@ html[data-hk-brand-mode="voodoo"] .border-racingRed { border-color: var(--vd-fla
 html[data-hk-brand-mode="voodoo"] .bg-signalYellow { background-color: var(--vd-volt); }
 html[data-hk-brand-mode="voodoo"] .bg-racingRed { background-color: var(--vd-flare); }
 html[data-hk-brand-mode="voodoo"] .bg-alpineBlue { background-color: var(--vd-violet); }
-html[data-hk-brand-mode="voodoo"] header img, html[data-hk-brand-mode="voodoo"] footer img { filter: brightness(0) invert(.92) sepia(.25); }
 html[data-hk-brand-mode="voodoo"] header svg [stroke], html[data-hk-brand-mode="voodoo"] footer svg [stroke] { stroke: var(--vd-volt); }
 
 /* skeletal display face for the page title and section headings only */
@@ -62,7 +61,7 @@ html[data-hk-brand-mode="voodoo"] main h2 { color: var(--vd-volt); border-color:
 /* materials and topography */
 .vd-mat-void { background: #050605; box-shadow: inset 0 0 0 1px rgb(124 255 58 / .2); }
 .vd-mat-mist { background: radial-gradient(ellipse at 22% 30%, rgb(124 255 58 / .35), transparent 45%), radial-gradient(ellipse at 78% 70%, rgb(141 43 209 / .55), transparent 50%), #050605; }
-.vd-mat-bone { background: linear-gradient(var(--vd-bone), var(--vd-bone)) center / 78% 3px no-repeat, #050605; }
+.vd-mat-bone { background: url('/brand-mode/assets/bone-rule.svg') center / auto 82% no-repeat, radial-gradient(ellipse at 50% 50%, rgb(141 43 209 / .28), transparent 62%), #050605; }
 .vd-contour {
   background: linear-gradient(135deg, var(--vd-violet), var(--vd-volt));
   -webkit-mask: url('/brand-mode/assets/contours-voodoo.svg') center / cover no-repeat;
@@ -86,3 +85,38 @@ html[data-hk-brand-mode="voodoo"] main h2 { color: var(--vd-volt); border-color:
 .hk-brand-mode-switch__side { grid-template-rows: 1fr; }
 .hk-brand-mode-switch__side > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .hk-brand-mode-switch__side img { height: 100%; max-height: 2.1rem; }
+
+/* docked flush to the bottom edge of the screen. It never scrolls with the page: no blur effect
+   (which makes some phone browsers redraw it late) and its own compositing layer. */
+.hk-brand-mode-control {
+  position: fixed; top: auto; bottom: 0; left: auto; right: max(.75rem, env(safe-area-inset-right));
+  border-bottom: 0; border-radius: .6rem .6rem 0 0;
+  padding: .4rem .45rem calc(.4rem + env(safe-area-inset-bottom));
+  background: #050605; -webkit-backdrop-filter: none; backdrop-filter: none;
+  transform: translate3d(0, 0, 0); will-change: transform; contain: layout paint;
+}
+@media (max-width: 42rem) {
+  .hk-brand-mode-control { left: auto; right: max(.6rem, env(safe-area-inset-right)); bottom: 0; }
+}
+
+/* header and footer pieces that the script swaps in */
+.vd-crop.vd-hdr-mark { width: auto; max-width: none; height: 2.5rem; aspect-ratio: 1.48; flex: none; }
+.vd-crop.vd-hdr-word { width: auto; max-width: none; height: 1.9rem; aspect-ratio: 4.9; flex: none; }
+html[data-hk-brand-mode="voodoo"] footer img.vd-fade, html[data-hk-brand-mode="voodoo"] header .vd-crop { mix-blend-mode: screen; }
+html[data-hk-brand-mode="voodoo"] .vd-linkedin { color: var(--vd-volt); font-family: Trattatello, "Papyrus", fantasy; font-weight: 400; letter-spacing: .04em; font-size: 1.15em; text-transform: uppercase; }
+html[data-hk-brand-mode="voodoo"] .vd-linkedin:hover { color: var(--vd-flare); }
+
+/* the skeletal face is much narrower than Panchang, so headings are sized up to carry the same presence */
+html[data-hk-brand-mode="voodoo"] main h1 { font-size: 3rem; line-height: 1; }
+html[data-hk-brand-mode="voodoo"] main h2 { font-size: 2rem; line-height: 1.05; }
+@media (min-width: 40em) { html[data-hk-brand-mode="voodoo"] main h1 { font-size: 4.8rem; } }
+
+/* final word: the switch is part of the page, below the icons. It is not fixed and does not follow the scroll. */
+.hk-brand-mode-control {
+  position: static; transform: none; will-change: auto; contain: none;
+  width: 11.5rem; margin: 3rem auto 0; padding: .5rem .55rem;
+  border: 1px solid rgb(124 255 58 / .38); border-radius: .6rem;
+}
+@media (max-width: 42rem) {
+  .hk-brand-mode-control { position: static; width: 11.5rem; margin: 2.5rem auto 0; }
+}
