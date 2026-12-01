@@ -38,7 +38,7 @@ const sized = (mark: string) => {
       })}
     </nav>
 
-    {chapters.map((c) => (
+    {chapters.map((c, index) => (
       <section class="chapter mb-14" id={c.id} data-panel={c.id} aria-label={c.name}>
         <header class="banner bg-carbon text-chalk">
           <h2 class="font-display font-extrabold uppercase">
@@ -55,6 +55,22 @@ const sized = (mark: string) => {
         <div class:list={['grid gap-3 mt-3', inChapter(c.id).length === 3 ? 'md:grid-cols-3' : inChapter(c.id).length > 1 ? 'md:grid-cols-2' : '']}>
           {inChapter(c.id).map((m) => <MilestoneCard m={m} showYear hideLogo={m.mark === c.mark} hideLocation={c.id === 'wchs' || c.id === 'uk'} />)}
         </div>
+
+        <div class="onward">
+          {c.carry && (
+            <div>
+              <p class="font-technical text-[10px] uppercase font-bold text-racingRed mb-1">What I carried forward</p>
+              <p class="text-lg">{c.carry}</p>
+            </div>
+          )}
+          {chapters[index + 1] ? (
+            <a class="next font-technical" href={`#${chapters[index + 1].id}`} data-next={chapters[index + 1].id}>
+              Next: {chapters[index + 1].name}
+            </a>
+          ) : (
+            <a class="next font-technical" href="/contact">Get in touch</a>
+          )}
+        </div>
       </section>
     ))}
   </section>
@@ -62,7 +78,7 @@ const sized = (mark: string) => {
 
 <style>
   [hidden] { display: none !important; }
-  .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin-bottom: 1.75rem; }
+  .tabs { scroll-margin-top: 6rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin-bottom: 1.75rem; }
   .tabs a { display: flex; flex-direction: column; border: 3px solid transparent; background: #141414; color: #f4f4f4; position: relative; }
   .logo { display: grid; place-items: center; height: 8.5rem; background: #fff; border: 1px solid #a6a6a6; border-bottom: 0; }
   .label { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.75rem 0.5rem; text-align: center; }
@@ -76,8 +92,22 @@ const sized = (mark: string) => {
   .banner { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; padding: 1.75rem 1.5rem; text-align: center; }
   .creds { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.25rem; font-weight: 600; font-size: 1.05rem; }
   h2 { font-size: clamp(1.4rem, 3.4vw, 2.25rem); color: #f4f4f4; line-height: 1.1; text-wrap: balance; }
+  .onward { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: flex-end; margin-top: 1rem; border-top: 3px solid #141414; padding-top: 1rem; }
+  .onward > div { margin-right: auto; max-width: 40rem; }
+  .next { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1rem; background: #141414; color: #f4f4f4; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; }
+  .next:hover { background: #b74438; }
+  /* chapters still ahead sit back a little, without looking switched off */
+  .tabs a.ahead .logo, .tabs a.ahead .label { opacity: 0.62; }
+  .tabs a.ahead:hover .logo, .tabs a.ahead:hover .label { opacity: 1; }
   @media (min-width: 48em) {
-    .tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.2rem; padding: 0 1.1rem; }
+    /* interlocking tiles at the -12 degree angle of the HK mark; contents stay upright */
+    .tabs a { transform: skewX(-12deg); border-width: 0; }
+    .tabs .logo { border: 0; box-shadow: inset 0 0 0 1px #a6a6a6; }
+    .tabs .logo > :global(*), .tabs .label > * { transform: skewX(12deg); }
+    .tabs a:focus-visible { outline: 3px solid #438ca9; outline-offset: 2px; }
+    .tabs a[aria-current='true'] { transform: skewX(-12deg) translateY(-8px); border-bottom: 10px solid #b74438; box-shadow: 0 14px 24px rgba(20, 20, 20, 0.3); }
+    .tabs a[aria-current='true']::after { display: none; }
   }
   @media (prefers-reduced-motion: no-preference) {
     .tabs a { transition: transform 0.2s, box-shadow 0.2s; }
@@ -90,7 +120,11 @@ const sized = (mark: string) => {
   const panels = [...document.querySelectorAll<HTMLElement>('[data-panel]')];
   if (tabs.length) {
     const show = (id: string) => {
-      tabs.forEach((t) => t.setAttribute('aria-current', String(t.dataset.chapter === id)));
+      const at = tabs.findIndex((t) => t.dataset.chapter === id);
+      tabs.forEach((t, i) => {
+        t.setAttribute('aria-current', String(i === at));
+        t.classList.toggle('ahead', i > at);
+      });
       panels.forEach((p) => (p.hidden = p.dataset.panel !== id));
     };
     const fromHash = () => location.hash.slice(1);
@@ -102,6 +136,17 @@ const sized = (mark: string) => {
         e.preventDefault();
         show(tab.dataset.chapter!);
         history.replaceState(null, '', `#${tab.dataset.chapter}`);
+      }),
+    );
+    document.querySelectorAll<HTMLAnchorElement>('[data-next]').forEach((link) =>
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const id = link.dataset.next!;
+        show(id);
+        history.replaceState(null, '', `#${id}`);
+        // bring the tiles back into view and keep keyboard users on the new chapter
+        document.querySelector('.tabs')!.scrollIntoView({ block: 'start' });
+        document.getElementById(`tab-${id}`)!.focus({ preventScroll: true });
       }),
     );
     window.addEventListener('hashchange', () => known(fromHash()) && show(fromHash()));

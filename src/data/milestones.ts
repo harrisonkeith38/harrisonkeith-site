@@ -13,15 +13,16 @@ export interface Milestone {
 }
 
 // Chapters, oldest first. "mark" is the large image in each chapter's title banner (src/assets/marks/).
+// carry: one sentence on what the chapter gave you for the next. Shown only once written.
 export const chapters = [
-  { id: 'wchs', short: 'WCHS', name: 'Woodford County High School', headline: 'High School', credentials: [], place: 'Versailles, Kentucky', from: 2013, to: 2017, mark: 'woodford-yellowjacket', accent: '#E4BD25' },
-  { id: 'uk', short: 'UK', name: 'University of Kentucky', headline: 'Undergraduate Studies', credentials: ['BBA, Business Management', 'BBA, Marketing'], place: 'Lexington, Kentucky', from: 2017, to: 2021, mark: 'uk', accent: '#438CA9' },
-  { id: 'army', short: 'Army', name: 'United States Army', headline: 'Military Service', credentials: ['Commissioned Logistics Officer'], place: 'Fort Campbell, Kentucky', from: 2021, to: 2025, mark: 'us-army', accent: '#B74438' },
-  { id: 'tx', short: 'Texas', name: 'University of Texas', headline: 'Graduate Studies', credentials: ['MBA, Management Science and Quantitative Methods (STEM)', 'Focus in Brand Management and Strategy'], place: 'Austin, Texas', from: 2025, to: 2027, mark: 'ut-longhorn', accent: '#E4BD25' },
+  { id: 'wchs', short: 'WCHS', name: 'Woodford County High School', headline: 'High School', credentials: [], place: 'Versailles, Kentucky', from: 2013, to: 2017, mark: 'woodford-yellowjacket', accent: '#E4BD25', carry: '' },
+  { id: 'uk', short: 'UK', name: 'University of Kentucky', headline: 'Undergraduate Studies', credentials: ['BBA, Business Management', 'BBA, Marketing'], place: 'Lexington, Kentucky', from: 2017, to: 2021, mark: 'uk', accent: '#438CA9', carry: '' },
+  { id: 'army', short: 'Army', name: 'United States Army', headline: 'Military Service', credentials: ['Commissioned Logistics Officer'], place: 'Fort Campbell, Kentucky', from: 2021, to: 2025, mark: 'us-army', accent: '#B74438', carry: '' },
+  { id: 'tx', short: 'Texas', name: 'University of Texas', headline: 'Graduate Studies', credentials: ['MBA, Management Science and Quantitative Methods (STEM)', 'Focus in Brand Management and Strategy'], place: 'Austin, Texas', from: 2025, to: 2027, mark: 'ut-longhorn', accent: '#E4BD25', carry: '' },
 ];
 
 export const milestones: Milestone[] = [
-  { chapter: 'tx', year: '2027', title: 'CCIMS Masters of Marketing', subtitle: 'Teaching Assistant, Marketing Intelligence Capstone', location: 'Austin, TX', description: '', mark: 'ut-shield', details: [], need: [] },
+  { chapter: 'tx', year: '2027', title: 'CCIMS Masters of Marketing', subtitle: 'Incoming Teaching Assistant, Marketing Intelligence Capstone', location: 'Austin, TX', description: '', mark: 'ut-shield', details: [], need: [] },
   { chapter: 'tx', year: '2026', title: 'YETI', subtitle: 'Brand Strategy Practicum', location: 'Austin, TX', description: 'Advised product leadership on growth in the Home & Hydration business.', mark: 'yeti', details: ['YETI Brand Strategy Practicum, Texas McCombs Marketing Fellows (Fall 2026)'], need: ['Your role on the team'] },
   { chapter: 'tx', year: '2026', title: 'Suntory Global Spirits', subtitle: 'Global Brand Manager Intern, Jim Beam', location: 'New York, NY', description: 'Built a global responsible-consumption sponsorship strategy and activation roadmap presented to senior leadership.', mark: 'jim-beam', details: ['Partnered across brand, analytics, innovation and global market teams on sponsorship recommendations'], need: [] },
   { chapter: 'tx', year: '2025 – 2026', title: 'Texas Veterans in Business', subtitle: 'VP of Communications', location: 'Austin, TX', description: '', mark: 'tvib', details: [], need: [] },
