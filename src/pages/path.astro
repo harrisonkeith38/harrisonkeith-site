@@ -107,7 +107,7 @@ const sized = (mark: string) => {
 
   /* phones: all four chapters in one row, logo over short years */
   @media (max-width: 47.99em) {
-    .tabs { gap: 2px; padding: 8px 10px 0; margin: 0 -6px; background: #f4f4f4; z-index: 5; position: relative; padding-bottom: 14px; }
+    .tabs { gap: 2px; padding: 8px 10px 14px; margin: 0 -6px; background: #f4f4f4; z-index: 5; position: relative; height: 7.65rem; align-content: end; }
     .tabs a { border-bottom: 6px solid transparent; }
     .logo { height: 4rem; }
     /* one shared scale keeps the logos balanced; the ratio is locked so none can stretch */
@@ -127,6 +127,20 @@ const sized = (mark: string) => {
   /* keep the row on screen while scrolling, except on short screens such as a phone turned sideways */
   @media (max-width: 47.99em) and (min-height: 32em) {
     .tabs { position: sticky; top: 72px; }
+    /* Once the row is following the reader it slims down. Its box keeps the same height, and the unused
+       top part slides under the header, so nothing below it moves. */
+    .tabs.compact { top: calc(72px - 3.05rem); }
+    .tabs.compact .logo { height: 2.1rem; }
+    .tabs.compact .logo > :global(img) { width: min(calc(var(--w) * 0.3), 58%); }
+    .tabs.compact .label { min-height: 1.3rem; }
+    .tabs.compact .short { font-size: clamp(0.5rem, 2.3vw, 0.65rem); }
+    .tabs.compact a { border-bottom-width: 4px; }
+    .tabs.compact a[aria-current='true']::after { border-width: 8px; border-top-width: 9px; border-bottom-width: 0; top: calc(100% + 4px); }
+    @media (prefers-reduced-motion: no-preference) {
+      .tabs { transition: top 0.2s; }
+      .logo { transition: height 0.2s; }
+      .logo > :global(img) { transition: width 0.2s; }
+    }
   }
 
   @media (min-width: 48em) {
@@ -183,5 +197,14 @@ const sized = (mark: string) => {
       }),
     );
     window.addEventListener('hashchange', () => known(fromHash()) && show(fromHash()));
+    // On phones the row slims down once it is following the reader down the page.
+    const nav = document.querySelector<HTMLElement>('.tabs');
+    const marker = document.querySelector('.tabs-top');
+    if (nav && marker && 'IntersectionObserver' in window) {
+      new IntersectionObserver(
+        ([entry]) => nav.classList.toggle('compact', !entry.isIntersecting && entry.boundingClientRect.top < 72),
+        { rootMargin: '-72px 0px 0px 0px' },
+      ).observe(marker);
+    }
   }
 </script>
