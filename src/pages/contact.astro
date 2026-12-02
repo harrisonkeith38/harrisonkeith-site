@@ -1,9 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import PageHeading from '../components/PageHeading.astro';
-import Icon from '../components/Icon.astro';
-// Texas outline generated from the same US map data as the career map.
-import texas from '../assets/texas.svg?raw';
 
 // School address, chosen for now. Swap it here once there is an address on the domain.
 const email = 'harrison.keith@my.utexas.edu';
@@ -12,55 +9,38 @@ const photo = '/images/harrison-contact.jpg';
 const linkedin = 'https://www.linkedin.com/in/harrison-keith38/';
 // The site hosts no résumé file; this opens a prefilled email asking for it.
 const resumeRequest = `mailto:${email}?subject=${encodeURIComponent('Resume request')}&body=${encodeURIComponent("Hi Harrison, could you send me your resume?")}`;
-const label = 'font-technical text-[10px] uppercase font-bold text-signalYellow';
-const button = 'inline-flex items-center justify-center min-h-11 px-4 font-technical uppercase text-[11px] font-bold border border-chalk transition-colors';
+const label = 'font-technical text-[10px] uppercase font-bold text-racingRed tracking-wide';
+const value = 'font-sans font-bold text-xl md:text-2xl tracking-tight [overflow-wrap:anywhere]';
+const button = 'inline-flex items-center justify-center min-h-11 px-4 whitespace-nowrap font-technical uppercase text-[11px] font-bold border border-carbon transition-colors';
+const row = 'grid md:grid-cols-[7rem_1fr] lg:grid-cols-[7rem_1fr_auto] gap-x-6 gap-y-3 items-center py-6 border-b border-concrete text-center md:text-left';
+const actions = 'flex flex-wrap gap-2 justify-center md:justify-start md:col-start-2 lg:col-start-3 lg:justify-end';
 ---
 
 <Layout title="Contact · Harrison Keith">
-  <section class="max-w-6xl mx-auto w-full px-6 pt-14">
+  <section class="max-w-6xl mx-auto w-full px-6 pt-14 pb-8">
     <PageHeading title="Get in Touch" />
-    <div class="space-y-8">
-      <p class="text-lg max-w-xl mx-auto md:mx-0 text-center md:text-left">Reach out about work, Kentucky football, bourbon, or endurance sports.</p>
+    <p class="text-lg md:text-xl max-w-xl mx-auto md:mx-0 text-center md:text-left -mt-4 mb-10">Reach out about work, Kentucky football, bourbon, or endurance sports.</p>
 
-      <div class="grid max-w-md md:max-w-5xl md:grid-cols-[2fr_3fr]">
-        <img src={photo} alt="Harrison Keith" width="880" height="1100" class="w-full aspect-[4/5] md:aspect-auto md:h-full object-cover object-top grayscale" />
+    <div class="grid lg:grid-cols-[1fr_20rem] gap-10 lg:gap-14 items-start">
+      <!-- the photo comes first on phones, and sits beside the details on wider screens -->
+      <img src={photo} alt="Harrison Keith" width="880" height="1100" class="w-full max-w-[18rem] mx-auto md:mx-0 lg:max-w-none lg:order-2 aspect-[4/5] object-cover object-top grayscale border border-concrete" />
 
-      <div class="bg-carbon text-chalk px-5 sm:px-7 py-6 flex flex-col justify-between">
-        <div class="flex items-center justify-between gap-4 pb-6">
-          <img src="/brand/hk-mark.png" alt="" width="456" height="182" class="w-20 h-auto brightness-0 invert" />
-          <span class="flex gap-1.5" aria-hidden="true">
-            <span class="w-6 h-1.5 bg-signalYellow -skew-x-12"></span>
-            <span class="w-6 h-1.5 bg-racingRed -skew-x-12"></span>
-            <span class="w-6 h-1.5 bg-alpineBlue -skew-x-12"></span>
-          </span>
-        </div>
-
-        <div class="grid sm:grid-cols-[3rem_1fr] gap-x-4 gap-y-2 border-t border-concrete py-5">
-          <span class="hidden sm:block pt-1"><Icon name="communication" size={32} mono /></span>
-          <div class="min-w-0 space-y-3">
-            <div>
-              <p class={label}>Email</p>
-              <p class="text-lg lg:text-2xl font-semibold [overflow-wrap:anywhere]">harrison.keith<wbr />@my.utexas.edu</p>
-            </div>
-            <div class="flex flex-wrap gap-2">
-              <a href={`mailto:${email}`} class={`${button} bg-chalk text-carbon hover:bg-signalYellow hover:border-signalYellow`}>Email me ↗</a>
-              <button type="button" class={`${button} copy hover:bg-chalk hover:text-carbon`} data-email={email} hidden>Copy address</button>
-            </div>
+      <div class="lg:order-1 border-t-2 border-carbon">
+        <div class={row}>
+          <p class={label}>Email</p>
+          <p class={`${value} email lg:!text-[1.2rem] xl:!text-[1.3rem]`}>harrison.keith<wbr />@my.utexas.edu</p>
+          <div class={actions}>
+            <button type="button" class={`${button} copy bg-carbon text-chalk hover:bg-racingRed hover:border-racingRed`} data-email={email} hidden>Copy address</button>
           </div>
         </div>
 
-        <div class="flex flex-wrap gap-2 border-t border-concrete py-5">
-          <a href={linkedin} rel="noopener noreferrer" class={`${button} gap-2 hover:bg-chalk hover:text-carbon`}>LinkedIn ↗</a>
-          <a href={resumeRequest} class={`${button} hover:bg-chalk hover:text-carbon`}>Request résumé</a>
+        <div class={`${row} lg:grid-cols-[7rem_1fr]`}>
+          <p class={label}>LinkedIn</p>
+          <div class="flex flex-wrap gap-2 justify-center md:justify-start md:col-start-2">
+            <a href={linkedin} rel="noopener noreferrer" class={`${button} bg-carbon text-chalk hover:bg-racingRed hover:border-racingRed`}>LinkedIn ↗</a>
+          </div>
         </div>
-
-        <div class="grid sm:grid-cols-[3rem_1fr] gap-x-4 items-center border-t border-concrete py-5">
-          <p class={`${label} sm:col-start-2`}>Location</p>
-          {/* the shape shares a row with the city, so the two stay centered on each other */}
-          <span class="hidden sm:flex sm:col-start-1" set:html={texas} />
-          <p class="text-lg sm:text-2xl font-semibold sm:col-start-2">Austin, Texas</p>
-        </div>
-      </div>
+        <!-- Résumé and Location rows removed for now; the résumé request link (resumeRequest) is kept above for when it returns. -->
       </div>
     </div>
   </section>
@@ -73,6 +53,10 @@ const button = 'inline-flex items-center justify-center min-h-11 px-4 font-techn
 <script>
   const copy = document.querySelector<HTMLButtonElement>('.copy');
   // Only offer copying where the browser supports it.
+  if (copy && !navigator.clipboard) {
+    const email = document.querySelector<HTMLElement>('.email');
+    if (email) email.innerHTML = `<a href="mailto:${copy.dataset.email}" class="underline">${email.innerHTML}</a>`;
+  }
   if (copy && navigator.clipboard) {
     copy.hidden = false;
     copy.setAttribute('aria-live', 'polite');

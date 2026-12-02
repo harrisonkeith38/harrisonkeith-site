@@ -181,3 +181,7 @@ html[data-hk-brand-mode="voodoo"] .vd-linkedin { line-height: 1.5rem; }
 .vd-crop.vd-footer-crop { width: 176px; max-width: none; height: auto; margin-top: -31.54px; flex: none; }
 html:not([data-hk-brand-mode="voodoo"]) .vd-footer-crop { display: none; }
 .hk-brand-mode-switch__side--voodoo img { object-fit: cover; object-position: 50% 14%; }
+
+/* ---- the Voodoo lockup is drawn on a black tile; let it take the colour of whatever sits behind it in the pill,
+   so there is no visible square on the Carbon (Original) or near-black (Voodoo) switch ---- */
+.hk-brand-mode-switch__side--voodoo { mix-blend-mode: lighten; }

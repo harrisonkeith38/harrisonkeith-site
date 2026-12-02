@@ -1,14 +1,15 @@
 ---
 import LockupSide from './LockupSide.astro';
 import Icon from './Icon.astro';
+import { menuPages } from '../data/pages.mjs';
 
 const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
-const navItems = [
-  { href: '/', label: 'Home', icon: 'system-grid' },
-  { href: '/path', label: 'My Path', icon: 'direction' },
-  { href: '/brand', label: 'My Brand', icon: 'identity' },
-  { href: '/contact', label: 'Contact', icon: 'communication' },
-];
+// The menu comes from the page registry (src/data/pages.mjs): live pages everywhere, preview pages off production.
+const navItems = menuPages;
+// With more than four pages the full menu needs a wider screen, so the compact menu stays until 1100px.
+const wide = navItems.length > 4;
+const fullMenu = wide ? 'hidden min-[1100px]:flex' : 'hidden md:flex';
+const compactMenu = wide ? 'min-[1100px]:hidden' : 'md:hidden';
 ---
 
 <header class="sticky top-0 z-50 bg-chalk/95 backdrop-blur-md border-b border-concrete/30">
@@ -18,7 +19,7 @@ const navItems = [
       <LockupSide />
     </a>
 
-    <nav aria-label="Primary" class="hidden md:flex items-center gap-8 text-xs font-technical uppercase">
+    <nav aria-label="Primary" class:list={[fullMenu, wide ? 'gap-6' : 'gap-8', 'items-center text-xs font-technical uppercase']}>
       {navItems.map((item) => (
         <a href={item.href} aria-current={pathname === item.href ? 'page' : undefined} class={`flex items-center gap-2 min-h-11 border-b-2 hover:text-racingRed ${pathname === item.href ? 'border-racingRed font-bold' : 'border-transparent'}`}>
           <Icon name={item.icon} />
@@ -27,7 +28,7 @@ const navItems = [
       ))}
     </nav>
 
-    <details class="md:hidden relative text-xs font-technical uppercase">
+    <details class:list={[compactMenu, 'relative text-xs font-technical uppercase']}>
       <summary class="list-none cursor-pointer flex items-center min-h-11 px-1 font-bold">Menu</summary>
       <nav aria-label="Primary mobile" class="absolute right-0 mt-1 w-48 bg-chalk border border-carbon p-3 flex flex-col">
         {navItems.map((item) => (

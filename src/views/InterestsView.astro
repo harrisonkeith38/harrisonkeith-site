@@ -1,0 +1,24 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeading from '../components/PageHeading.astro';
+import PreviewNotice from '../components/PreviewNotice.astro';
+import { interests } from '../data/interests';
+
+const card = 'bg-chalk border border-concrete border-t-[3px] border-t-carbon p-6 space-y-3';
+const name = 'font-display font-extrabold text-lg uppercase leading-snug';
+---
+
+<Layout title="My Interests · Harrison Keith">
+  <PreviewNotice id="interests" />
+  <section class="max-w-6xl mx-auto w-full px-6 pt-14">
+    <PageHeading title="My Interests" />
+    <ul class="grid gap-4 md:grid-cols-2">
+      {interests.map((i) => (
+        <li class={card}>
+          <h2 class={name}>{i.name}</h2>
+          <p>{i.summary}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Layout>

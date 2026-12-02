@@ -1,0 +1,47 @@
+---
+// The process, drawn as connected stages. Colours follow the signature stripes.
+interface Stage { tag: string; title: string; question?: string; body: string }
+interface Props { stages: Stage[] }
+const { stages } = Astro.props;
+const colors = ['#438ca9', '#e4bd25', '#b74438', '#141414'];
+---
+
+<ol class="flow" style={`--n:${stages.length}`}>
+  {stages.map((s, i) => (
+    <li style={`--c:${colors[i % colors.length]}`}>
+      <span class="num font-display" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+      <div class="text">
+        <p class="tag font-technical">{s.tag}</p>
+        <h3 class="font-display">{s.title}</h3>
+        {s.question && <p class="q">{s.question}</p>}
+        <p class="body">{s.body}</p>
+      </div>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1rem; }
+  li { position: relative; display: grid; align-content: start; grid-template-columns: 4.5rem 1fr; gap: 0.75rem; background: #f4f4f4; border: 1px solid #a6a6a6; padding: 1.15rem 1rem 1.15rem 0.9rem; }
+  /* the coloured bar leans at the HK angle, like the signature stripes */
+  li::before { content: ''; position: absolute; left: -1px; right: -1px; top: -1px; height: 0.6rem; background: var(--c); transform: skewX(-12deg); transform-origin: left top; }
+  .num { font-size: 1.9rem; line-height: 1; color: var(--c); -webkit-text-stroke: 2px #141414; paint-order: stroke fill; font-weight: 800; align-self: start; padding-top: 0.35rem; }
+  .tag { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #b74438; margin: 0.35rem 0 0.2rem; }
+  h3 { font-size: 1.05rem; font-weight: 800; text-transform: uppercase; line-height: 1.15; margin: 0 0 0.4rem; }
+  .q { font-weight: 700; font-style: italic; margin: 0 0 0.4rem; }
+  .body { margin: 0; }
+  /* phones: a line runs down the left, joining the stages */
+  li:not(:last-child)::after { content: ''; position: absolute; left: 2.2rem; top: 100%; width: 3px; height: 1.1rem; background: #141414; }
+  @media (min-width: 48em) {
+    /* tablets: two by two, no arrows */
+    .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem; }
+    li { grid-template-columns: 1fr; padding: 1.3rem 1.1rem 1.3rem; }
+    .num { font-size: 3.2rem; padding-top: 0.6rem; }
+    li:not(:last-child)::after { display: none; }
+  }
+  @media (min-width: 64em) {
+    .flow { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 2.2rem; }
+    /* desktop: a leaning arrow joins each stage to the next */
+    li:not(:last-child)::after { display: block; left: auto; right: -1.9rem; top: 50%; width: 1.6rem; height: 1.6rem; background: var(--c); clip-path: polygon(0 0, 55% 0, 100% 50%, 55% 100%, 0 100%, 45% 50%); transform: translateY(-50%); }
+  }
+</style>

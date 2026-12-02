@@ -1,0 +1,19 @@
+---
+// Builds /projects and /interests, but only when the registry says they are published in this build
+// (see src/data/pages.mjs). When a page is not published, no route is created for it.
+import { pages, isPublished } from '../data/pages.mjs';
+import ProjectsView from '../views/ProjectsView.astro';
+import InterestsView from '../views/InterestsView.astro';
+
+export function getStaticPaths() {
+  return pages
+    .filter((p) => p.view && isPublished(p))
+    .map((p) => ({ params: { section: p.href.slice(1) }, props: { view: p.view } }));
+}
+
+const views = { projects: ProjectsView, interests: InterestsView } as const;
+const { view } = Astro.props as { view: keyof typeof views };
+const View = views[view];
+---
+
+<View />

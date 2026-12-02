@@ -1,0 +1,23 @@
+---
+// A labelled placeholder for a graphic that has not been made yet. It shows on preview builds only,
+// so a live page never shows an empty box. The id points to the art prompts document.
+import { showPreviewPages } from '../data/pages.mjs';
+interface Props { id: string; label: string; size: string; compact?: boolean }
+const { id, label, size, compact = false } = Astro.props;
+---
+
+{showPreviewPages && compact && (
+  <div class="w-8 h-8 shrink-0 border border-dashed border-carbon grid place-items-center" title={`Art needed · ${id}: ${label} (${size})`}>
+    <span class="font-technical text-[8px] font-bold">{id}</span>
+  </div>
+)}
+
+{showPreviewPages && !compact && (
+  <div class="slot w-full h-full min-h-[10rem] border border-dashed border-carbon bg-chalk grid place-items-center p-4 text-center">
+    <p class="font-technical uppercase text-[10px] font-bold leading-relaxed">
+      Art needed · {id}<br />
+      <span class="font-normal normal-case text-[12px]">{label}</span><br />
+      <span class="text-racingRed">{size}</span>
+    </p>
+  </div>
+)}

@@ -4,46 +4,76 @@ import Icon from '../components/Icon.astro';
 ---
 
 <Layout title="Harrison Keith">
-  <section class="max-w-6xl mx-auto px-6 pt-16 sm:pt-24 pb-8">
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
-      <div class="md:col-span-8 space-y-6 text-center md:text-left">
-        <h1>
-          <img src="/brand/hk-wordmark.png" alt="Harrison Keith" width="847" height="46" class="w-full max-w-xl h-auto mx-auto md:mx-0" />
-        </h1>
+  <section class="hero">
+    <div class="copy">
+      <h1>
+        <img src="/brand/hk-wordmark.png" alt="Harrison Keith" width="847" height="46" class="wordmark" />
+      </h1>
 
-        <span class="flex items-center justify-center md:justify-start gap-1.5" aria-hidden="true">
-          <span class="w-12 sm:w-16 h-2.5 bg-signalYellow transform -skew-x-12 inline-block"></span>
-          <span class="w-12 sm:w-16 h-2.5 bg-racingRed transform -skew-x-12 inline-block"></span>
-          <span class="w-12 sm:w-16 h-2.5 bg-alpineBlue transform -skew-x-12 inline-block"></span>
-        </span>
+      <span class="stripes" aria-hidden="true">
+        <span class="bg-signalYellow"></span>
+        <span class="bg-racingRed"></span>
+        <span class="bg-alpineBlue"></span>
+      </span>
 
-        <p class="text-lg sm:text-xl text-carbon max-w-xl mx-auto md:mx-0">
-          MBA Candidate<br />
-          McCombs School of Business<br />
-          University of Texas at Austin
-        </p>
+      <p class="lines text-carbon">
+        MBA Candidate<br />
+        McCombs School of Business<br />
+        University of Texas at Austin
+      </p>
 
-        <div class="pt-2 flex flex-wrap justify-center md:justify-start gap-4 text-xs font-technical uppercase tracking-extended">
-          <a
-            href="/contact"
-            class="inline-flex items-center gap-3 px-5 py-3 bg-carbon text-chalk font-bold hover:bg-racingRed transition-colors"
-          >
-            <Icon name="communication" mono />
-            Get in touch
-          </a>
-        </div>
-      </div>
+      <p class="cta">
+        <a
+          href="/contact"
+          class="inline-flex items-center gap-4 bg-carbon text-chalk font-technical uppercase font-bold tracking-extended hover:bg-racingRed transition-colors"
+        >
+          <Icon name="communication" mono />
+          Get in touch
+        </a>
+      </p>
+    </div>
 
-      <div class="md:col-span-4 flex justify-center md:justify-end">
-        <div class="w-full max-w-[270px] aspect-[4/5] border border-concrete/40 overflow-hidden">
-          <img
-            src="/images/harrison-keith.jpg"
-            alt="Harrison Keith"
-            class="w-full h-full object-cover grayscale contrast-110 hover:grayscale-0 transition-all duration-500"
-          />
-        </div>
-      </div>
+    <!-- phones: the photo sits under the text -->
+    <div class="photo-small">
+      <img src="/images/harrison-keith.jpg" alt="Harrison Keith" class="grayscale contrast-110" />
+    </div>
+
+    <!-- wider screens: the photo bleeds off the right edge, cut at the same lean as the HK monogram -->
+    <div class="bleed" aria-hidden="true">
+      <img src="/images/harrison-keith.jpg" alt="" />
     </div>
   </section>
-
 </Layout>
+
+<style>
+  .hero { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 4rem 1.5rem 2rem; overflow-x: clip; }
+  .copy { position: relative; z-index: 2; width: 100%; }
+  .wordmark { width: 100%; max-width: 36rem; height: auto; margin-inline: auto; }
+  .stripes { display: flex; justify-content: center; gap: 0.4rem; margin: 1.6rem 0; }
+  .stripes span { display: block; width: 3.4rem; height: 0.7rem; transform: skewX(-12deg); }
+  .lines { font-size: 1.25rem; line-height: 1.5; margin: 0 auto; }
+  .cta { margin-top: 2rem; }
+  .cta a { padding: 1rem 1.6rem; font-size: 0.8rem; }
+  .photo-small { width: 100%; max-width: 270px; aspect-ratio: 4 / 5; margin: 2.5rem auto 0; border: 1px solid rgb(166 166 166 / 0.4); overflow: hidden; }
+  .photo-small img { width: 100%; height: 100%; object-fit: cover; }
+  .bleed { display: none; }
+
+  @media (min-width: 48em) {
+    .hero { display: flex; flex-direction: row; align-items: center; text-align: left; padding: 3rem 0; min-height: max(620px, calc(100svh - 73px)); }
+    /* text lines up with the page container; it stays clear of the photo on every width */
+    .copy { margin-left: max(1.5rem, calc((100vw - 72rem) / 2 + 1.5rem)); max-width: 50vw; }
+    .wordmark { width: min(50vw, 46rem); max-width: none; margin-inline: 0; }
+    .stripes { justify-content: flex-start; margin: 2.2rem 0; }
+    .stripes span { width: 5rem; height: 0.95rem; }
+    .lines { font-size: clamp(1.5rem, 2.5vw, 2.4rem); line-height: 1.45; margin: 0; }
+    .cta { margin-top: 2.6rem; }
+    .cta a { padding: 1.35rem 2.2rem; font-size: clamp(0.85rem, 1.1vw, 1.05rem); }
+    .photo-small { display: none; }
+    /* The photo's left edge is the edge of a box skewed -12 degrees, exactly the lean of the HK monogram. */
+    /* panel size: change left (width) and height. The height never exceeds 56% of the screen width, so tall narrow screens keep the face whole. */
+    .bleed { display: block; position: absolute; z-index: 1; top: 50%; height: min(82%, 56vw); left: 67%; right: -11%; overflow: hidden; transform: translateY(-50%) skewX(-12deg); container-type: size; }
+    /* The image is the box after the lean is undone: as tall as the box and as wide as the box plus the lean (tan 12 deg = 0.2126),
+       so it always fills the slanted corners, at any width. It is shifted left so the whole face sits in the part that shows. */
+    .bleed img { position: absolute; top: 0; height: 100cqh; max-width: none; width: calc(100cqw + 21.26cqh); left: calc(-10.63cqh - 14cqw); object-fit: cover; object-position: 50% 14%; transform: skewX(12deg); filter: grayscale(1) contrast(1.1); }
+  }
+</style>

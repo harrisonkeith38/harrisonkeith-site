@@ -1,0 +1,110 @@
+---
+// One project, laid out the same way every time. Content comes from src/data/projects.ts.
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import ProcessFlow from './ProcessFlow.astro';
+import AssetSlot from './AssetSlot.astro';
+import { pages, isPublished } from '../data/pages.mjs';
+import type { Project } from '../data/projects';
+
+interface Props { project: Project }
+const { project: p } = Astro.props;
+const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/projects/**/*.{jpg,jpeg,png,webp,svg}', { eager: true });
+const img = (file: string) => shots[`../assets/projects/${file}`]?.default;
+const hero = img(p.hero.image);
+const interestPage = p.interest && pages.find((x) => x.href === p.interest!.href);
+const hidden = new Set(p.hide ?? []);
+const showInterest = p.interest && interestPage && isPublished(interestPage) && !hidden.has('interest');
+const showGallery = p.gallery.length > 0 && !hidden.has('gallery');
+const sec = 'font-display font-bold text-xl uppercase border-t border-carbon pt-5 mb-6 text-center md:text-left';
+---
+
+<article class="space-y-14" id={p.id}>
+  <section class="bg-chalk border border-concrete border-t-[3px] border-t-carbon grid md:grid-cols-2 items-stretch">
+    <div class="bg-chalk border-b md:border-b-0 md:border-r border-concrete">
+      {hero ? <Image src={hero} alt={p.hero.alt} widths={[640, 1200, 1600]} sizes="(min-width: 768px) 540px, 100vw" quality={92} class="w-full h-full object-contain" /> : <AssetSlot id="A1" label={`${p.name} hero image`} size="2400 x 1500" />}
+    </div>
+    <div class="p-6 sm:p-8 space-y-4 flex flex-col justify-center text-center md:text-left">
+      <p class="font-technical uppercase text-[10px] font-bold text-racingRed">{p.kind}{p.status && <span class="text-carbon"> · {p.status}</span>}</p>
+      <h2 class="font-display font-extrabold uppercase leading-none text-[clamp(2rem,6vw,3rem)]">{p.name}</h2>
+      <p class="text-lg">{p.tagline}</p>
+      {p.url && (
+        <p>
+          <a href={p.url} target="_blank" rel="noopener noreferrer" class="inline-block bg-carbon text-chalk px-5 py-3 font-technical uppercase text-[11px] font-bold hover:bg-racingRed">Open {p.name} ↗</a>
+        </p>
+      )}
+    </div>
+  </section>
+
+  <section>
+    <h3 class={sec}>{p.origin.title}</h3>
+    <p class="text-[clamp(1.15rem,2.6vw,1.6rem)] leading-snug max-w-4xl border-l-[6px] border-racingRed pl-5 text-left">{p.origin.text}</p>
+  </section>
+
+  <section>
+    <h3 class={sec}>{p.process.title}</h3>
+    <ProcessFlow stages={p.process.stages} />
+  </section>
+
+  {p.choices.length > 0 && (
+    <section>
+      <h3 class={sec}>Design choices</h3>
+      <ul class="grid gap-4 md:grid-cols-3">
+        {p.choices.map((c, n) => {
+          const art = c.image ? img(c.image) : undefined;
+          return (
+            <li class="bg-chalk border border-concrete border-t-[3px] border-t-carbon flex flex-col">
+              {art ? (
+                <Image src={art} alt="" widths={[640, 1200]} sizes="(min-width: 768px) 360px, 100vw" class="w-full aspect-[8/5] object-cover border-b border-concrete" />
+              ) : c.art ? (
+                <div class="aspect-[8/5] border-b border-concrete"><AssetSlot id={c.art.id} label={c.art.label} size={c.art.size} /></div>
+              ) : null}
+              <div class="p-5 space-y-2">
+                <p class="font-technical uppercase text-[10px] font-bold text-racingRed">Design choice {String(n + 1).padStart(2, '0')}</p>
+                <h4 class="font-display font-extrabold uppercase text-base leading-snug">{c.title}</h4>
+                <p>{c.body}</p>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  )}
+
+  {p.features.length > 0 && (
+    <section>
+      <h3 class={sec}>Features</h3>
+      <ul class="grid grid-cols-2 md:grid-cols-3 gap-3">
+        {p.features.map((f) => (
+          <li class="bg-chalk border border-concrete flex items-center gap-3 px-4 py-4 min-h-[4.25rem]">
+            {f.icon ? <Icon name={f.icon} size={32} /> : f.image && img(f.image) ? <img src={img(f.image)!.src} alt="" width="40" height="40" class="w-10 h-10 shrink-0" /> : f.art ? <AssetSlot id={f.art.id} label={f.art.label} size={f.art.size} compact /> : null}
+            <span class="font-technical uppercase text-[11px] font-bold leading-snug">{f.label}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {showGallery && (
+    <section>
+      <h3 class={sec}>Inside {p.name}</h3>
+      <ul class="grid gap-4 md:grid-cols-3">
+        {p.gallery.map((g) => {
+          const src = img(g.image);
+          return src && (
+            <li class="bg-white border border-concrete">
+              <Image src={src} alt={g.alt} widths={[480, 800, 1200]} sizes="(min-width: 768px) 360px, 100vw" quality={92} loading="lazy" class="w-full h-auto" />
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  )}
+
+  {showInterest && (
+    <p class="text-center md:text-left">
+      <span class="font-technical uppercase text-[10px] font-bold text-racingRed">Where it comes from</span><br />
+      <a href={p.interest!.href} class="inline-block mt-2 border border-carbon px-3 py-2 font-technical uppercase text-[10px] font-bold hover:bg-carbon hover:text-chalk">Interest: {p.interest!.label} →</a>
+    </p>
+  )}
+</article>

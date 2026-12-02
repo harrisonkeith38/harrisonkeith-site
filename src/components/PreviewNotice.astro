@@ -1,0 +1,17 @@
+---
+// Shown at the top of a page that is still in the "preview" stage (see src/data/pages.mjs).
+// It never appears on the production site, because preview pages are not built there.
+import { pages } from '../data/pages.mjs';
+
+interface Props { id: string }
+const { id } = Astro.props;
+const page = pages.find((p) => p.id === id);
+---
+
+{page && page.stage === 'preview' && (
+  <p class="max-w-6xl mx-auto w-full px-6 pt-6">
+    <span class="inline-block bg-signalYellow text-carbon px-3 py-2 font-technical uppercase text-[10px] font-bold -skew-x-12">
+      <span class="inline-block skew-x-12">Preview only: this page is not published yet</span>
+    </span>
+  </p>
+)}

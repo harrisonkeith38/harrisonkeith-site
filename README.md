@@ -46,6 +46,19 @@ Work on a branch, review the Vercel preview, then merge into `main`, which deplo
 
 Content rule: never add accomplishments, dates or roles that Harrison hasn't confirmed.
 
+## Rolling out a new page
+
+Every page is listed, in menu order, in `src/data/pages.mjs`. A page has a **stage**:
+
+- `live`: public everywhere.
+- `preview`: shows in the menu and loads on your computer and on Vercel preview links, with a yellow "Preview only" notice. It is **left out of the production site**, and its address redirects to Home there.
+
+Production is detected from Vercel's `VERCEL_ENV`. To test the production behaviour locally, build with `VERCEL_ENV=production npm run build`; to force preview pages on or off, use `SHOW_PREVIEW_PAGES=1` or `0`.
+
+**To publish a preview page:** change its `stage` to `'live'`, check the Vercel preview link, then merge to `main`.
+**To add a page:** add a row to `pages.mjs`. A page with its own file goes in `src/pages/`. The two framework pages (My Projects, My Interests) are built from `src/views/` by `src/pages/[section].astro`; their content is in `src/data/projects.ts` and `src/data/interests.ts`.
+With more than four pages, the full menu appears at 1100px and wider; below that the compact "Menu" dropdown is used.
+
 ## Planned
 
 - On `/contact`, replace "Request résumé" with "Download résumé", using a separate, less detailed public copy that Harrison approves first. No phone number, clearance or unpublished work. Until then, no résumé file goes in this repository.
