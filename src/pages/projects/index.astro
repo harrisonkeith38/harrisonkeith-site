@@ -1,0 +1,47 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import PageHeading from '../../components/PageHeading.astro';
+import PreviewNotice from '../../components/PreviewNotice.astro';
+import { pages, isPublished } from '../../data/pages.mjs';
+import { projects } from '../../data/projects';
+import crateHero from '../../assets/projects/crate/hero-h3.png';
+
+const registryPage = pages.find((page) => page.id === 'projects');
+if (!registryPage || !isPublished(registryPage)) return Astro.redirect('/');
+
+const crate = projects.find((project) => project.id === 'crate');
+---
+
+<Layout
+  title="My Projects · Harrison Keith"
+  description="Selected product and brand work by Harrison Keith."
+>
+  <PreviewNotice id="projects" />
+  <section class="max-w-6xl mx-auto w-full px-6 pt-14">
+    <PageHeading title="My Projects" intro="Selected product and brand work." />
+
+    {crate && (
+      <a
+        href="/projects/crate"
+        class="group grid md:grid-cols-[1.15fr_.85fr] border border-concrete border-t-[3px] border-t-carbon bg-chalk text-carbon no-underline"
+      >
+        <Image
+          src={crateHero}
+          alt={crate.hero.alt}
+          widths={[640, 1200, 1600]}
+          sizes="(min-width: 768px) 620px, 100vw"
+          quality={92}
+          class="w-full h-full min-h-64 object-cover border-b md:border-b-0 md:border-r border-concrete"
+          style="object-position: 64% 62%"
+        />
+        <div class="p-6 sm:p-9 flex flex-col justify-center gap-4">
+          <p class="m-0 font-technical uppercase text-[11px] font-bold text-racingRed">{crate.kind} · {crate.status}</p>
+          <h2 class="m-0 font-display font-extrabold uppercase leading-none text-[clamp(2.25rem,6vw,4.25rem)] group-hover:text-racingRed">{crate.name}</h2>
+          <p class="m-0 text-lg leading-relaxed">{crate.tagline}</p>
+          <span class="inline-flex items-center self-start min-h-11 mt-2 border border-carbon px-4 font-technical uppercase text-[11px] font-bold group-hover:bg-carbon group-hover:text-chalk">Read the case study</span>
+        </div>
+      </a>
+    )}
+  </section>
+</Layout>

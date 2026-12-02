@@ -17,7 +17,7 @@
 export const pages = [
   { id: 'home', href: '/', label: 'Home', icon: 'system-grid', stage: 'live' },
   { id: 'path', href: '/path', label: 'My Path', icon: 'direction', stage: 'live' },
-  { id: 'projects', href: '/projects', label: 'My Projects', icon: 'product', stage: 'preview', view: 'projects' },
+  { id: 'projects', href: '/projects', label: 'My Projects', icon: 'product', stage: 'preview' },
   // My Interests is switched off for now. vercel.json redirects /interests to Home meanwhile; remove that redirect when the page returns. To bring it back, remove the two slashes below (the view and data files are kept).
   // { id: 'interests', href: '/interests', label: 'My Interests', icon: 'experience', stage: 'preview', view: 'interests' },
   { id: 'brand', href: '/brand', label: 'My Brand', icon: 'identity', stage: 'live' },

@@ -30,7 +30,7 @@ const sec = 'font-display font-bold text-xl uppercase border-t border-carbon pt-
       <p class="text-lg">{p.tagline}</p>
       {p.url && (
         <p>
-          <a href={p.url} target="_blank" rel="noopener noreferrer" class="inline-block bg-carbon text-chalk px-5 py-3 font-technical uppercase text-[11px] font-bold hover:bg-racingRed">Open {p.name} ↗</a>
+          <a href={p.url} target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-11 bg-carbon text-chalk px-5 font-technical uppercase text-[11px] font-bold hover:bg-racingRed">Open {p.name} ↗</a>
         </p>
       )}
     </div>
@@ -72,14 +72,11 @@ const sec = 'font-display font-bold text-xl uppercase border-t border-carbon pt-
   )}
 
   {p.screen && img(p.screen.image) && (
-    <figure class="border border-concrete border-t-[3px] border-t-carbon" style="background:#f4f1e9">
-      {/* wide screens: the whole panel; phones: the same panel as two stacked crops so the text stays readable. The alt text is announced once. */}
-      <Image src={img(p.screen.image)!} alt={p.screen.alt} widths={[640, 1200, 1622]} sizes="(min-width: 1152px) 1104px, 100vw" quality={92} class={p.screen.phone ? 'hidden md:block w-full h-auto' : 'w-full h-auto'} />
-      {p.screen.phone && img(p.screen.phone.heading) && img(p.screen.phone.bars) && (
-        <div class="md:hidden" role="img" aria-label={p.screen.alt}>
-          <Image src={img(p.screen.phone.heading)!} alt="" widths={[480, 800]} sizes="100vw" quality={92} class="w-full h-auto" />
-          <Image src={img(p.screen.phone.bars)!} alt="" widths={[480, 800, 880]} sizes="100vw" quality={92} class="w-full h-auto" />
-        </div>
+    <figure class="border border-concrete border-t-[3px] border-t-carbon" style="background:#f6f1e7">
+      {/* wide screens: the app's own wide layout; phones: a capture of its phone layout. Only one is shown, so the alt text is read once. */}
+      <Image src={img(p.screen.image)!} alt={p.screen.alt} widths={[640, 1200, 1622, 2400]} sizes="(min-width: 1152px) 1104px, 100vw" quality={92} class={p.screen.phone ? 'hidden md:block w-full h-auto' : 'w-full h-auto'} />
+      {p.screen.phone && img(p.screen.phone) && (
+        <Image src={img(p.screen.phone)!} alt={p.screen.alt} widths={[480, 800, 1194]} sizes="100vw" quality={92} class="md:hidden w-full h-auto" />
       )}
       {p.screen.caption && <figcaption class="px-4 py-3 border-t border-concrete bg-white font-technical uppercase text-[10px] font-bold text-center md:text-left">{p.screen.caption}</figcaption>}
     </figure>
