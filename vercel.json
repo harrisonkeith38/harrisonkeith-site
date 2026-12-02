@@ -6,6 +6,11 @@
       "permanent": false
     },
     {
+      "source": "/interests",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/career",
       "destination": "/path",
       "permanent": false

@@ -26,6 +26,7 @@ export interface Project {
   };
   choices: { title: string; body: string; image?: string; art?: ArtNote }[]; // the design decisions worth showing
   features: { label: string; icon?: string; image?: string; art?: ArtNote }[]; // icon is a file name in src/assets/icons/; image is a file in src/assets/projects/; art marks a symbol still to be made
+  screen?: { image: string; alt: string; caption?: string; phone?: { heading: string; bars: string } }; // one large, readable screen of the real app
   gallery: { image: string; alt: string }[];
   interest?: { label: string; href: string }; // the interest it comes from
   hide?: ('gallery' | 'interest')[]; // sections kept in the data but not shown for now
@@ -38,7 +39,8 @@ export const projects: Project[] = [
     tagline: 'A vinyl-first recommendation system that keeps musical match, sound quality and collecting value separate.',
     kind: 'Music · Vinyl',
     url: 'https://crate-vinyl-shelf.harrisonkeith38.chatgpt.site/',
-    hero: { image: 'crate/hero-h1.png', alt: 'A record sleeve with a vinyl disc behind it, crossed by three colored bars' },
+    hero: { image: 'crate/hero-h3.png', alt: 'A vinyl record seen close up, its grooves running off the edges, crossed by three wide bars in blue, yellow and red' },
+    screen: { image: 'crate/screen-score.png', alt: 'The Crate screen titled Music Match weighting, with the heading "The score follows evidence, not hype." and five horizontal bars: song and album evidence 37%, artist relationship 18%, sonic-cluster connection 18%, full-album fit 20%, controlled discovery 7%.', caption: 'Music Match weighting, from the Crate app.', phone: { heading: 'crate/screen-score-heading.png', bars: 'crate/screen-score-bars.png' } },
     origin: {
       title: 'Why I built it',
       text: 'I bought a record I loved and expected the vinyl to feel bigger, deeper and more alive. When it did not, I started separating musical fit, recording quality and the reasons a physical record is worth owning.',

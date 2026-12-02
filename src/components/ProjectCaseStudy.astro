@@ -22,7 +22,7 @@ const sec = 'font-display font-bold text-xl uppercase border-t border-carbon pt-
 <article class="space-y-14" id={p.id}>
   <section class="bg-chalk border border-concrete border-t-[3px] border-t-carbon grid md:grid-cols-2 items-stretch">
     <div class="bg-chalk border-b md:border-b-0 md:border-r border-concrete">
-      {hero ? <Image src={hero} alt={p.hero.alt} widths={[640, 1200, 1600]} sizes="(min-width: 768px) 540px, 100vw" quality={92} class="w-full h-full object-contain" /> : <AssetSlot id="A1" label={`${p.name} hero image`} size="2400 x 1500" />}
+      {hero ? <Image src={hero} alt={p.hero.alt} widths={[640, 1200, 1600]} sizes="(min-width: 768px) 540px, 100vw" quality={92} class="w-full h-full object-cover" style="object-position: 64% 62%" /> : <AssetSlot id="A1" label={`${p.name} hero image`} size="2400 x 1500" />}
     </div>
     <div class="p-6 sm:p-8 space-y-4 flex flex-col justify-center text-center md:text-left">
       <p class="font-technical uppercase text-[10px] font-bold text-racingRed">{p.kind}{p.status && <span class="text-carbon"> · {p.status}</span>}</p>
@@ -69,6 +69,20 @@ const sec = 'font-display font-bold text-xl uppercase border-t border-carbon pt-
         })}
       </ul>
     </section>
+  )}
+
+  {p.screen && img(p.screen.image) && (
+    <figure class="border border-concrete border-t-[3px] border-t-carbon" style="background:#f4f1e9">
+      {/* wide screens: the whole panel; phones: the same panel as two stacked crops so the text stays readable. The alt text is announced once. */}
+      <Image src={img(p.screen.image)!} alt={p.screen.alt} widths={[640, 1200, 1622]} sizes="(min-width: 1152px) 1104px, 100vw" quality={92} class={p.screen.phone ? 'hidden md:block w-full h-auto' : 'w-full h-auto'} />
+      {p.screen.phone && img(p.screen.phone.heading) && img(p.screen.phone.bars) && (
+        <div class="md:hidden" role="img" aria-label={p.screen.alt}>
+          <Image src={img(p.screen.phone.heading)!} alt="" widths={[480, 800]} sizes="100vw" quality={92} class="w-full h-auto" />
+          <Image src={img(p.screen.phone.bars)!} alt="" widths={[480, 800, 880]} sizes="100vw" quality={92} class="w-full h-auto" />
+        </div>
+      )}
+      {p.screen.caption && <figcaption class="px-4 py-3 border-t border-concrete bg-white font-technical uppercase text-[10px] font-bold text-center md:text-left">{p.screen.caption}</figcaption>}
+    </figure>
   )}
 
   {p.features.length > 0 && (
