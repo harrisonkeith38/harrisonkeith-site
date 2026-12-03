@@ -11,6 +11,24 @@ export interface ArtNote {
   size: string; // the size to deliver, such as "1200 x 750"
 }
 
+export type ArtKind = 'dynamics' | 'imaging' | 'lowend' | 'detail' | 'flow' | 'weight' | 'confidence' | 'discs' | 'state' | 'shelf' | 'wish' | 'browser' | 'groove' | 'share';
+
+// One item that hangs off a stage, like a sub-bullet: a number, a one-word chip, a title, one line and a small diagram.
+export interface SubItem {
+  label: string;
+  line: string;
+  art: ArtKind;
+  value?: number; // for a weight bar, the percentage
+}
+
+export interface Stage {
+  tag: string;
+  title: string;
+  question?: string;
+  body: string;
+  subs?: SubItem[];
+}
+
 export interface Project {
   id: string;
   name: string;
@@ -22,14 +40,11 @@ export interface Project {
   origin: { title: string; text: string; aside?: string }; // why it exists, in your words
   process: {
     title: string;
-    stages: { tag: string; title: string; question?: string; body: string }[]; // 3 or 4 stages read best
+    stages: Stage[]; // each stage can carry its own sub-items
   };
   choices: { title: string; body: string; image?: string; art?: ArtNote }[]; // the design decisions worth showing
   features: { label: string; icon?: string; image?: string; art?: ArtNote }[]; // icon is a file name in src/assets/icons/; image is a file in src/assets/projects/; art marks a symbol still to be made
   screen?: { image: string; alt: string; caption?: string; phone?: string }; // phone is a second capture made for narrow screens // one large, readable screen of the real app
-  physical?: { title: string; adds: string[]; limits: string[]; note: string }; // what the record itself adds and limits, shown under the Physical Record stage
-  listen?: { title: string; intro: string; items: { kind: 'dynamics' | 'imaging' | 'lowend' | 'detail' | 'flow'; label: string; plain: string; rich: string; line: string }[] }; // what the Hi-Fi check listens for, one small diagram each
-  score?: { eyebrow: string; headline: string; items: { label: string; pct: number }[] }; // a weighting shown as slanted bars; the first item is the accent
   gallery: { image: string; alt: string }[];
   interest?: { label: string; href: string }; // the interest it comes from
   hide?: ('gallery' | 'interest' | 'choices' | 'screen')[]; // sections kept in the data but not shown for now
@@ -44,34 +59,6 @@ export const projects: Project[] = [
     url: 'https://crate-vinyl-shelf.harrisonkeith38.chatgpt.site/',
     hero: { image: 'crate/hero-h3.png', alt: 'A vinyl record seen close up, its grooves running off the edges, crossed by three wide bars in blue, yellow and red' },
     screen: { image: 'crate/screen-score.png', alt: 'The Crate screen titled Music Match weighting, with the heading "The score follows evidence, not hype." and five horizontal bars: song and album evidence 37%, artist relationship 18%, sonic-cluster connection 18%, full-album fit 20%, controlled discovery 7%.', caption: 'Music Match weighting, from the Crate app.', phone: 'crate/screen-score-phone.png' },
-    physical: {
-      title: 'The record itself',
-      adds: ['Surface texture, the faint crackle many listeners hear as warmth.', 'A physical object, with a sleeve, art and liner notes worth holding.'],
-      limits: ['Extreme bass and harsh peaks have to be tamed to fit the groove.', 'Inner grooves, near the label, can lose detail.', 'Quality varies by pressing, which is why Crate checks it.'],
-      note: 'The needle rides a groove cut into the record. What the groove can hold shapes what you hear.',
-    },
-    listen: {
-      title: 'What the check listens for',
-      intro: 'Some records reward the lights going down. These are the five qualities I listen for.',
-      items: [
-        { kind: 'dynamics', label: 'Dynamics', plain: 'Flat', rich: 'Alive', line: 'Quiet parts stay quiet, so the loud parts land.' },
-        { kind: 'imaging', label: 'Imaging', plain: 'Stacked', rich: 'Spread', line: 'Every instrument gets its own place in the room.' },
-        { kind: 'lowend', label: 'Low end', plain: 'Boomy', rich: 'Tight', line: 'Bass you feel before you hear it: tight, not boomy.' },
-        { kind: 'detail', label: 'Detail', plain: 'Smooth', rich: 'Textured', line: 'The small sounds: a breath, a pick on a string, the tail of a room.' },
-        { kind: 'flow', label: 'Flow', plain: 'Fixed', rich: 'Moving', line: 'Sound that moves across the stage instead of sitting in the middle.' },
-      ],
-    },
-    score: {
-      eyebrow: 'How a Crate score works',
-      headline: 'The score follows evidence, not hype.',
-      items: [
-        { label: 'Song and album evidence', pct: 37 },
-        { label: 'Full-album fit', pct: 20 },
-        { label: 'Artist relationship', pct: 18 },
-        { label: 'Sonic-cluster connection', pct: 18 },
-        { label: 'Controlled discovery', pct: 7 },
-      ],
-    },
     origin: {
       title: 'Why I built it',
       text: 'I bought a record I loved and expected the vinyl to feel bigger, deeper and more alive. When it did not, I started separating musical fit, recording quality and the reasons a physical record is worth owning.',
@@ -80,10 +67,54 @@ export const projects: Project[] = [
     process: {
       title: 'How Crate decides',
       stages: [
-        { tag: 'Music Match', title: 'Read listening evidence', question: 'Will I love the music?', body: 'I use song, album, artist and full-listen signals to judge Music Match.' },
-        { tag: 'Hi-Fi', title: 'Evaluate the recording', question: 'Will it reward focused listening?', body: 'Some records reward turning the lights down. The Hi-Fi check looks for dynamics that swell and fall, instruments with room to breathe, bass that stays tight and detail that appears when you listen closely.' },
-        { tag: 'Physical Record', title: 'Check physical value', question: 'Is there a reason to own it?', body: 'I consider pressing confidence, useful variants and collection state without letting them replace musical fit.' },
-        { tag: 'Shelf', title: 'Organize the shelf', body: 'I can place records in Collection or Wishlist views stored in the browser.' },
+        {
+          tag: 'Music Match',
+          title: 'Read listening evidence',
+          question: 'Will I love the music?',
+          body: 'I use song, album, artist and full-listen signals to judge Music Match. The score follows evidence, not hype.',
+          subs: [
+            { label: 'Song and album evidence', line: 'What you actually play, by the song and by the album.', art: 'weight', value: 37 },
+            { label: 'Full-album fit', line: 'Whether you stay for the whole record, not just a track.', art: 'weight', value: 20 },
+            { label: 'Artist relationship', line: 'How you have listened to the artist over time.', art: 'weight', value: 18 },
+            { label: 'Sonic-cluster connection', line: 'How close it sits to sounds you already return to.', art: 'weight', value: 18 },
+            { label: 'Controlled discovery', line: 'A small share kept for records you have not heard.', art: 'weight', value: 7 },
+          ],
+        },
+        {
+          tag: 'Hi-Fi',
+          title: 'Evaluate the recording',
+          question: 'Will it reward focused listening?',
+          body: 'Some records reward turning the lights down. Here is what the good ones have.',
+          subs: [
+            { label: 'Dynamics', line: 'Quiet parts stay quiet, so the loud parts land.', art: 'dynamics' },
+            { label: 'Imaging', line: 'Every instrument gets its own place in the room.', art: 'imaging' },
+            { label: 'Low end', line: 'Bass you feel before you hear it: tight, not boomy.', art: 'lowend' },
+            { label: 'Detail', line: 'The small sounds: a breath, a pick on a string, the tail of a room.', art: 'detail' },
+            { label: 'Flow', line: 'Sound that moves across the stage instead of sitting in the middle.', art: 'flow' },
+          ],
+        },
+        {
+          tag: 'Physical Record',
+          title: 'Check physical value',
+          question: 'Is there a reason to own it?',
+          body: 'I consider pressing confidence, useful variants and collection state without letting them replace musical fit.',
+          subs: [
+            { label: 'Pressing confidence', line: 'How sure I can be that this pressing does the record justice.', art: 'confidence' },
+            { label: 'Useful variants', line: 'Editions that change what you get, not just what it looks like.', art: 'discs' },
+            { label: 'Collection state', line: 'Whether you own it, want it or have not decided.', art: 'state' },
+            { label: 'The record itself', line: 'Surface texture and warmth, within the limits of what a groove can hold.', art: 'groove' },
+          ],
+        },
+        {
+          tag: 'Shelf',
+          title: 'Organize the shelf',
+          body: 'I can place records in Collection or Wishlist views stored in the browser.',
+          subs: [
+            { label: 'Collection', line: 'The records you have.', art: 'shelf' },
+            { label: 'Wishlist', line: 'The records you want next.', art: 'wish' },
+            { label: 'A shareable profile', line: 'Share your shelf so others can see it.', art: 'share' },
+          ],
+        },
       ],
     },
     choices: [

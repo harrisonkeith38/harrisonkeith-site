@@ -1,0 +1,30 @@
+---
+// Small diagrams for the sub-items under each stage, in the site brand: concrete for the quiet parts, carbon for the main strokes, one red accent.
+type Kind = 'dynamics' | 'imaging' | 'lowend' | 'detail' | 'flow' | 'weight' | 'confidence' | 'discs' | 'state' | 'shelf' | 'wish' | 'browser' | 'groove' | 'share';
+interface Props { kind: Kind; value?: number; max?: number; accent?: boolean; size?: string }
+const { kind, value = 0, max = 37, accent = false, size = 'h-16' } = Astro.props;
+const C = '#A6A6A6', K = '#141414', R = '#B74438';
+const heights = [6, 12, 20, 34, 14, 40, 10, 26, 8, 16];
+const w = (144 * value) / max;
+const bars = [30, 22, 34, 26, 32, 20, 36, 24, 28];
+---
+
+<svg viewBox="0 0 160 48" fill="none" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" class={`block w-full ${size}`}>
+  {kind === 'dynamics' && heights.map((h, i) => <rect x={8 + i * 15} y={24 - h / 2} width="8" height={h} fill={h === 40 ? R : K} />)}
+  {kind === 'imaging' && <><line x1="8" y1="24" x2="152" y2="24" stroke={K} stroke-width="1.5" />{[[22, 16], [48, 32], [76, 24], [104, 14], [134, 30]].map(([x, y]) => <circle cx={x} cy={y} r="5" fill={x === 76 ? R : K} />)}</>}
+  {kind === 'lowend' && <><polyline points="8,40 68,40 80,8 92,40 152,40" stroke={K} stroke-width="3" /><circle cx="80" cy="8" r="4" fill={R} /></>}
+  {kind === 'detail' && <><polyline points="8,24 16,20 20,22 28,14 32,16 40,10 44,12 52,10 56,14 64,20 68,22 76,26 84,32 88,30 96,38 100,36 108,38 112,34 120,28 124,30 132,24 136,26 144,22 152,24" stroke={K} stroke-width="2.25" /><circle cx="40" cy="10" r="3.5" fill={R} /></>}
+  {kind === 'flow' && <><line x1="10" y1="24" x2="146" y2="24" stroke={C} stroke-width="1.5" />{[[20, 3], [56, 4], [92, 5]].map(([x, r]) => <circle cx={x} cy="24" r={r} fill={K} />)}<circle cx="128" cy="24" r="7" fill={R} /></>}
+
+  {kind === 'weight' && <><rect x="8" y="17" width="144" height="14" fill="#E6E6E6" /><polygon points={`8,17 ${8 + w},17 ${8 + w - 5},31 8,31`} fill={accent ? R : K} /></>}
+
+  {kind === 'confidence' && <><line x1="8" y1="24" x2="152" y2="24" stroke={K} stroke-width="1.5" />{[8, 44, 80, 116, 152].map((x) => <line x1={x} y1="16" x2={x} y2="32" stroke={K} stroke-width="1.5" />)}<circle cx="116" cy="24" r="6" fill={R} /></>}
+  {kind === 'discs' && <><circle cx="36" cy="24" r="16" fill={K} /><circle cx="36" cy="24" r="4" fill="#F4F4F4" /><circle cx="80" cy="24" r="16" fill={R} /><circle cx="80" cy="24" r="4" fill="#F4F4F4" /><circle cx="124" cy="24" r="16" fill="#438CA9" /><circle cx="124" cy="24" r="4" fill="#F4F4F4" /></>}
+  {kind === 'state' && <><circle cx="30" cy="24" r="11" fill={K} /><circle cx="80" cy="24" r="11" stroke={R} stroke-width="2.25" stroke-dasharray="4 4" /><circle cx="130" cy="24" r="11" stroke={C} stroke-width="2" /></>}
+
+  {kind === 'shelf' && <><line x1="8" y1="44" x2="152" y2="44" stroke={C} stroke-width="1.5" />{bars.map((h, i) => <rect x={14 + i * 15} y={44 - h} width="8" height={h} fill={K} />)}</>}
+  {kind === 'wish' && <><line x1="8" y1="44" x2="152" y2="44" stroke={C} stroke-width="1.5" />{bars.map((h, i) => <rect x={14 + i * 15} y={44 - h} width="8" height={h} stroke={i === 4 ? R : C} stroke-width="1.75" stroke-dasharray="3 3" />)}</>}
+  {kind === 'groove' && <><polyline points="0,14 48,14 56,35 64,27 72,38 80,26 88,36 96,29 104,14 160,14" stroke={K} stroke-width="2" /><polygon points="69,2 91,2 80,24" stroke={K} stroke-width="2" /><circle cx="80" cy="26" r="3" fill={R} /><line x1="0" y1="45" x2="160" y2="45" stroke={C} stroke-width="1.25" /></>}
+  {kind === 'share' && <><rect x="12" y="8" width="72" height="32" stroke={K} stroke-width="2.25" /><line x1="12" y1="16" x2="84" y2="16" stroke={K} stroke-width="1.5" /><circle cx="48" cy="28" r="5" fill={R} /><line x1="84" y1="24" x2="112" y2="12" stroke={K} stroke-width="1.5" /><line x1="84" y1="24" x2="112" y2="36" stroke={K} stroke-width="1.5" /><line x1="84" y1="24" x2="142" y2="24" stroke={K} stroke-width="1.5" /><circle cx="112" cy="12" r="4.5" fill={K} /><circle cx="112" cy="36" r="4.5" fill={K} /><circle cx="142" cy="24" r="4.5" fill={K} /></>}
+  {kind === 'browser' && <><rect x="24" y="6" width="112" height="36" stroke={K} stroke-width="2.25" /><line x1="24" y1="15" x2="136" y2="15" stroke={K} stroke-width="1.5" /><circle cx="80" cy="29" r="6" fill={R} /></>}
+</svg>
