@@ -112,7 +112,7 @@ export const projects: Project[] = [
           subs: [
             { label: 'Collection', line: 'The records you have.', art: 'shelf' },
             { label: 'Wishlist', line: 'The records you want next.', art: 'wish' },
-            { label: 'A shareable profile', line: 'Share your shelf so others can see it.', art: 'share' },
+            { label: 'A shareable profile', line: 'Export your shelf to share it with others.', art: 'share' },
           ],
         },
       ],
@@ -124,12 +124,11 @@ export const projects: Project[] = [
       // { title: 'One shelf, two states', body: 'Records move between a Collection and a Wishlist, so a recommendation can turn into a decision.', art: { id: 'C3', label: 'Two shelves: owned and wanted', size: '1200 x 750' } },
     ],
     features: [
-      { label: 'Daily Spotlight', image: 'crate/d1-daily-spotlight.svg' },
-      { label: 'Genre filtering', image: 'crate/d2-genre-filtering.svg' },
-      { label: 'Shelf sorting', image: 'crate/d3-shelf-sorting.svg' },
-      { label: 'Personal collection', image: 'crate/d4-personal-collection.svg' },
-      { label: 'Wishlist', image: 'crate/d5-wishlist.svg' },
-      { label: 'Browser-local profile', image: 'crate/d6-browser-local-profile.svg' },
+      { label: 'Music Match', image: 'crate/f1-music-match.svg' },
+      { label: 'Hi-Fi check', image: 'crate/f2-hi-fi.svg' },
+      { label: 'Physical Record check', image: 'crate/f3-physical-record.svg' },
+      { label: 'Spotify listening history', image: 'crate/f4-listening-history.svg' },
+      { label: 'Daily pick', image: 'crate/f5-daily-pick.svg' },
     ],
     gallery: [
       { image: 'crate-score.webp', alt: 'Crate scoring a record on separate checks' },
