@@ -36,7 +36,7 @@ const crate = projects.find((project) => project.id === 'crate');
           style="object-position: 64% 62%"
         />
         <div class="p-6 sm:p-9 flex flex-col justify-center gap-4">
-          <p class="m-0 font-technical uppercase text-[11px] font-bold text-racingRed">{crate.kind} · {crate.status}</p>
+          <p class="m-0 font-technical uppercase text-[11px] font-bold text-racingRed">{[crate.kind, crate.status].filter(Boolean).join(' · ')}</p>
           <h2 class="m-0 font-display font-extrabold uppercase leading-none text-[clamp(2.25rem,6vw,4.25rem)] group-hover:text-racingRed">{crate.name}</h2>
           <p class="m-0 text-lg leading-relaxed">{crate.tagline}</p>
           <span class="inline-flex items-center self-start min-h-11 mt-2 border border-carbon px-4 font-technical uppercase text-[11px] font-bold group-hover:bg-carbon group-hover:text-chalk">Read the case study</span>

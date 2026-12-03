@@ -112,7 +112,7 @@ export const projects: Project[] = [
           subs: [
             { label: 'Collection', line: 'The records you have.', art: 'shelf' },
             { label: 'Wishlist', line: 'The records you want next.', art: 'wish' },
-            { label: 'A shareable profile', line: 'Export your shelf to share it with others.', art: 'share' },
+            { label: 'A profile that stays yours', line: 'Your profile lives in this browser.', art: 'browser' },
           ],
         },
       ],
@@ -129,6 +129,7 @@ export const projects: Project[] = [
       { label: 'Physical Record check', image: 'crate/f3-physical-record.svg' },
       { label: 'Spotify listening history', image: 'crate/f4-listening-history.svg' },
       { label: 'Daily pick', image: 'crate/f5-daily-pick.svg' },
+      { label: 'Top shelf', image: 'crate/f6-top-shelf.svg' },
     ],
     gallery: [
       { image: 'crate-score.webp', alt: 'Crate scoring a record on separate checks' },

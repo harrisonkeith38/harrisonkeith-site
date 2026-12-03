@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <g transform="translate(7 0) skewX(-12)" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M4 40H42" stroke="#141414" stroke-width="2.25"/>
+    <path d="M10 40V24H16V40M30 40V26H36V40" stroke="#A6A6A6" stroke-width="1.25"/>
+    <path d="M19 40V10H27V40H19" stroke="#141414" stroke-width="2.25"/>
+    <path d="M19 16H27" stroke="#B74438" stroke-width="2.25"/>
+    <path d="M23 4V7" stroke="#B74438" stroke-width="2.25"/>
+  </g>
+</svg>
