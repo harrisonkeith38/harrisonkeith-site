@@ -41,7 +41,7 @@ const size = { width: Math.round(width), height: Math.round(width / ratio) };
   </div>
   {m.approved && m.bullets && m.bullets.length > 0 && (
     <details class="more">
-      <summary class="font-technical uppercase text-[11px] font-bold text-racingRed"><span class="label-closed">{m.detailsLabel ?? 'Details'}</span><span class="label-open">Hide details</span><span class="mark" aria-hidden="true"></span></summary>
+      <summary class="font-technical uppercase text-[11px] font-bold text-racingRed"><span class="label-closed">Details</span><span class="label-open">Hide details</span><span class="mark" aria-hidden="true"></span></summary>
       <ul class="list-disc pl-5 leading-relaxed marker:text-racingRed">
         {m.bullets.map((b) => <li>{b}</li>)}
       </ul>

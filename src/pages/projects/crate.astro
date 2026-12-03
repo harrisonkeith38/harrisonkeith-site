@@ -19,61 +19,16 @@ if (!crate) return Astro.redirect('/projects');
 >
   <PreviewNotice id="projects" />
   <section class="max-w-6xl mx-auto w-full px-6 pt-10 sm:pt-14">
-    <a href="/projects" class="inline-flex min-h-11 items-center font-technical uppercase text-[11px] font-bold hover:text-racingRed">Back to My Projects</a>
+    <a href="/projects" class="inline-flex min-h-11 items-center bg-carbon px-5 font-technical text-[11px] font-bold uppercase text-chalk hover:bg-racingRed">← Back to My Projects</a>
 
-    <div class="mt-5">
+    <div class="mt-5 mb-14">
       <PageHeading
         title="CRATE"
         intro="A vinyl-discovery product that keeps musical fit, playback quality, and collecting value separate."
       />
     </div>
 
-    <section class="mb-14 grid gap-8 border-y-[3px] border-carbon py-8 md:grid-cols-[.72fr_1.28fr] md:gap-16">
-      <div>
-        <p class="m-0 font-technical uppercase text-[11px] font-bold text-racingRed">My role</p>
-        <h2 class="mt-3 mb-0 font-display text-2xl font-extrabold uppercase leading-tight">Product direction, brand strategy, and build leadership</h2>
-      </div>
-      <div class="space-y-4 text-lg leading-relaxed">
-        <p class="m-0">I identified the problem, defined the three-part recommendation model, set the product and UX requirements, shaped the brand, and evaluated the product against my own listening history.</p>
-        <p class="m-0">Spotify listening history supplies the current evidence. ChatGPT and Claude accelerated research, prototyping, coding, and critique; the product decisions, acceptance criteria, and recommendation judgment remained mine.</p>
-      </div>
-    </section>
-
     <ProjectCaseStudy project={crate} />
 
-    <section class="mt-20 border-y-[3px] border-carbon py-9 sm:py-12">
-      <div class="grid gap-9 md:grid-cols-[.72fr_1.28fr] md:gap-16">
-        <div>
-          <p class="m-0 font-technical uppercase text-[11px] font-bold text-racingRed">A recommendation failed the product test</p>
-          <h2 class="mt-3 mb-0 font-display text-[clamp(2rem,4vw,3.4rem)] font-extrabold uppercase leading-[.98]">A number could be generated and still produce a bad recommendation.</h2>
-        </div>
-        <div class="space-y-6 text-lg leading-relaxed">
-          <p class="m-0">An early Discover pass surfaced a 44% Match near the top even though stronger candidates were available. The result was numerically generated, but it was not credible enough to lead the shelf.</p>
-          <div class="grid gap-5 sm:grid-cols-3">
-            <div class="border-t border-carbon pt-4">
-              <h3 class="m-0 font-technical uppercase text-[11px] font-bold">What failed</h3>
-              <p class="mt-2 mb-0 text-base">Ranking treated a weak result as presentable instead of enforcing a product-quality threshold.</p>
-            </div>
-            <div class="border-t border-carbon pt-4">
-              <h3 class="m-0 font-technical uppercase text-[11px] font-bold">What I learned</h3>
-              <p class="mt-2 mb-0 text-base">Precision is not credibility. A recommendation must survive human review and explain the evidence behind it.</p>
-            </div>
-            <div class="border-t border-carbon pt-4">
-              <h3 class="m-0 font-technical uppercase text-[11px] font-bold">Current standard</h3>
-              <p class="mt-2 mb-0 text-base">Weak evidence is labeled or excluded, ranking remains stable, and search relevance is never presented as personal Match.</p>
-            </div>
-          </div>
-          <p class="m-0 border-l-[6px] border-signalYellow pl-5 text-base"><strong>Prototype status:</strong> this standard defines the current rebuild and will be marked verified only after the recommendation audit passes.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="mt-14 flex flex-col items-start justify-between gap-6 border-t border-concrete pt-8 sm:flex-row sm:items-center">
-      <div>
-        <p class="m-0 font-technical uppercase text-[11px] font-bold text-racingRed">Working product demo</p>
-        <h2 class="mt-2 mb-0 font-display text-2xl font-extrabold uppercase">See CRATE evaluate Harrison’s listening profile.</h2>
-      </div>
-      <a href={crate.url} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center bg-carbon px-5 font-technical text-[11px] font-bold uppercase text-chalk hover:bg-racingRed">Explore the working demo</a>
-    </section>
   </section>
 </Layout>
