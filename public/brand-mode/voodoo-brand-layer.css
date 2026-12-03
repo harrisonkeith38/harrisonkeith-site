@@ -143,7 +143,8 @@
   .hk-brand-layer-root {
     width: 100%;
     max-width: 100%;
-    overflow-x: hidden;
+    /* clip, not hidden: hidden makes this a nested scroll container, which can trap touch scrolling on iOS */
+    overflow-x: clip;
   }
   .hk-brand-layer-root[data-hk-brand-mode="voodoo"] [data-hk-voodoo-type],
   .hk-brand-layer-root[data-hk-brand-mode="voodoo"] [data-hk-voodoo-panel],

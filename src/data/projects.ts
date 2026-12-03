@@ -57,7 +57,8 @@ export const projects: Project[] = [
     choices: [
       { title: 'Three checks that never blend', body: 'Match, sound quality and collectibility stay separate, so a shiny pressing can never fake a musical connection.', image: 'crate/choice-1-score.png' },
       { title: 'A profile that stays yours', body: 'Your profile lives in your browser, separate from the founder shelf and every other listener.', image: 'crate/choice-2-profile.png' },
-      { title: 'One shelf, two states', body: 'Records move between a Collection and a Wishlist, so a recommendation can turn into a decision.', art: { id: 'C3', label: 'Two shelves: owned and wanted', size: '1200 x 750' } },
+      // Paused until the Collection/Wishlist decision and art exist:
+      // { title: 'One shelf, two states', body: 'Records move between a Collection and a Wishlist, so a recommendation can turn into a decision.', art: { id: 'C3', label: 'Two shelves: owned and wanted', size: '1200 x 750' } },
     ],
     features: [
       { label: 'Daily Spotlight', image: 'crate/d1-daily-spotlight.svg' },
