@@ -9,7 +9,6 @@ interface Props {
   hideLogo?: boolean;
   hideLocation?: boolean;
 }
-// Descriptions and details are hidden while they are rewritten; the text is still in milestones.ts.
 const { m, showYear = false, hideLogo = false, hideLocation = false } = Astro.props;
 const logo = marks[`../assets/marks/${m.mark}.png`].default;
 // Every logo covers about the same area, inside one 104 x 80 box, whatever its shape.
@@ -37,8 +36,17 @@ const size = { width: Math.round(width), height: Math.round(width / ratio) };
         </ul>
       )}
       {!hideLocation && m.location && <p class="font-technical uppercase text-[10px] text-racingRed">{m.location}</p>}
+      {m.approved && m.summary && <p class="summary leading-snug">{m.summary}</p>}
     </div>
   </div>
+  {m.approved && m.bullets && m.bullets.length > 0 && (
+    <details class="more">
+      <summary class="font-technical uppercase text-[11px] font-bold text-racingRed"><span class="label-closed">{m.detailsLabel ?? 'Details'}</span><span class="label-open">Hide details</span><span class="mark" aria-hidden="true"></span></summary>
+      <ul class="list-disc pl-5 leading-relaxed marker:text-racingRed">
+        {m.bullets.map((b) => <li>{b}</li>)}
+      </ul>
+    </details>
+  )}
 
 </article>
 
@@ -57,5 +65,30 @@ const size = { width: Math.round(width), height: Math.round(width / ratio) };
     .entry { flex-direction: row; align-items: center; gap: 0.85rem; }
     .logo { width: 4.6rem; height: auto; flex: none; justify-content: center; }
     .logo :global(img) { width: auto; max-width: 100%; max-height: 4.4rem; height: auto; aspect-ratio: var(--w) / var(--h); }
+  }
+
+  .summary { margin-top: 0.25rem; }
+  .more { margin-top: 0.5rem; }
+  .more summary { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; cursor: pointer; list-style: none; }
+  .more summary::-webkit-details-marker { display: none; }
+  .more summary:focus-visible { outline: 2px solid #438ca9; outline-offset: 2px; }
+  .label-open { display: none; }
+  .more[open] .label-closed { display: none; }
+  .more[open] .label-open { display: inline; }
+  .mark { width: 0.7rem; height: 0.7rem; position: relative; transition: transform 0.26s ease; }
+  .mark::before, .mark::after { content: ''; position: absolute; background: currentColor; }
+  .mark::before { left: 0; right: 0; top: calc(50% - 1px); height: 2px; }
+  .mark::after { top: 0; bottom: 0; left: calc(50% - 1px); width: 2px; }
+  .more[open] .mark { transform: rotate(45deg); }
+  .more ul { padding-top: 0.25rem; }
+  /* smooth open where the browser supports animating details; elsewhere it simply opens */
+  @supports (interpolate-size: allow-keywords) {
+    .more { interpolate-size: allow-keywords; }
+    .more::details-content { block-size: 0; overflow: hidden; transition: block-size 0.26s ease, content-visibility 0.26s allow-discrete; }
+    .more[open]::details-content { block-size: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mark { transition: none; }
+    .more::details-content { transition: none; }
   }
 </style>
