@@ -62,7 +62,7 @@ export const projects: Project[] = [
     origin: {
       title: 'Why I built it',
       text: 'I bought a record I loved and expected the vinyl to feel bigger, deeper and more alive. When it did not, I started separating musical fit, recording quality and the reasons a physical record is worth owning.',
-      aside: 'A record is a whole side you choose and sit with, in the order the artist chose. A stream is a skip away from something else.',
+      aside: 'A record is a whole side you choose and sit with, in the order the artist chose.',
     },
     process: {
       title: 'How Crate decides',

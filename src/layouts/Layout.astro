@@ -8,11 +8,13 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  footer?: boolean;
 }
 
 const {
   title = 'Harrison Keith',
   description = 'Harrison Keith. MBA candidate at Texas McCombs and U.S. Army veteran.',
+  footer = true,
 } = Astro.props;
 
 const pageUrl = new URL(Astro.url.pathname, Astro.site);
@@ -50,6 +52,6 @@ const shareImage = new URL('/og.png', Astro.site);
     <main class="flex-grow">
       <slot />
     </main>
-    <Footer />
+    {footer && <Footer />}
   </body>
 </html>

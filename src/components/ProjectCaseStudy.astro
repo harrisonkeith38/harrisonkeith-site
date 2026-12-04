@@ -26,8 +26,6 @@ const sec = 'font-display font-bold text-xl uppercase border-t border-carbon pt-
     </div>
     <div class="p-6 sm:p-8 space-y-4 flex flex-col justify-center text-center md:text-left">
       <p class="font-technical uppercase text-[10px] font-bold text-racingRed">{p.kind}{p.status && <span class="text-carbon"> · {p.status}</span>}</p>
-      <h2 class="font-display font-extrabold uppercase leading-none text-[clamp(2rem,6vw,3rem)]">{p.name}</h2>
-      <p class="text-lg">{p.tagline}</p>
       {p.url && (
         <p>
           <a href={p.url} target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-11 bg-carbon text-chalk px-5 font-technical uppercase text-[11px] font-bold hover:bg-racingRed">Open {p.name} ↗</a>
