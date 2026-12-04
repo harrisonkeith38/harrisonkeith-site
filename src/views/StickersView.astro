@@ -1,0 +1,14 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeading from '../components/PageHeading.astro';
+import PreviewNotice from '../components/PreviewNotice.astro';
+import StickerWall from '../components/StickerWall.astro';
+---
+
+<Layout title="Sticker Wall · Harrison Keith" description="A growing collection of stickers from places, brands, events and interests.">
+  <PreviewNotice id="stickers" />
+  <section class="max-w-6xl mx-auto w-full px-6 pt-14">
+    <PageHeading title="Sticker Wall" intro="A growing collection of stickers from places, brands, events and interests. Drag to explore, scroll to zoom, or use the list." />
+    <StickerWall />
+  </section>
+</Layout>

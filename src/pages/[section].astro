@@ -1,5 +1,5 @@
 ---
-// Builds /projects and /interests, but only when the registry says they are published in this build
+// Builds /projects, /interests and /stickers, but only when the registry says they are published in this build
 // (see src/data/pages.mjs). When a page is not published, no route is created for it.
 import { pages, isPublished } from '../data/pages.mjs';
 import ProjectsView from '../views/ProjectsView.astro';
@@ -11,8 +11,13 @@ export function getStaticPaths() {
     .map((p) => ({ params: { section: p.href.slice(1) }, props: { view: p.view } }));
 }
 
-const views = { projects: ProjectsView, interests: InterestsView } as const;
-const { view } = Astro.props as { view: keyof typeof views };
+declare const __SHOW_PREVIEW_PAGES__: boolean;
+
+// Preview-only views are imported only when this build shows preview pages, so a production build does not
+// carry their code at all (checked by scripts/sticker-scan.mjs).
+const views: Record<string, any> = { projects: ProjectsView, interests: InterestsView };
+if (__SHOW_PREVIEW_PAGES__) views.stickers = (await import('../views/StickersView.astro')).default;
+const { view } = Astro.props as { view: string };
 const View = views[view];
 ---
 

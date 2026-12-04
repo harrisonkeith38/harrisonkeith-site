@@ -6,7 +6,9 @@
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "test": "vitest run",
+    "scan:production": "SHOW_PREVIEW_PAGES=0 astro build && node scripts/sticker-scan.mjs"
   },
   "dependencies": {
     "@astrojs/tailwind": "^6.0.2",
@@ -17,6 +19,7 @@
   "devDependencies": {
     "d3-geo": "^3.1.2",
     "topojson-client": "^3.1.0",
-    "us-atlas": "^3.0.1"
+    "us-atlas": "^3.0.1",
+    "vitest": "^3.2.7"
   }
 }
