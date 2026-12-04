@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import { isPageLive } from '../data/pages.mjs';
 
 const currentYear = new Date().getFullYear();
 ---
@@ -11,7 +12,8 @@ const currentYear = new Date().getFullYear();
       <img src="/brand/hk-lockup.png" alt="Harrison Keith" width="847" height="321" class="w-44 h-auto" />
 
       <!-- Contact links -->
-      <div class="flex flex-col gap-2 text-xs font-technical">
+      <div class="flex flex-col sm:flex-row gap-2 text-xs font-technical">
+        {isPageLive('stickers') && <a href="/stickers" class="inline-flex items-center justify-center gap-2 min-h-11 px-5 border border-carbon text-carbon font-bold uppercase tracking-extended hover:bg-carbon hover:text-chalk transition-colors"><Icon name="experience" mono />Sticker wall</a>}
         <a href="/contact" class="inline-flex items-center justify-center gap-2 min-h-11 px-5 bg-carbon text-chalk font-bold uppercase tracking-extended hover:bg-racingRed transition-colors"><Icon name="communication" mono />Contact me</a>
       </div>
     </div>

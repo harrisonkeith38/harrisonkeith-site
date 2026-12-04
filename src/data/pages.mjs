@@ -13,15 +13,15 @@
 //
 // "icon" is a file name in src/assets/icons/ (without .svg).
 
-/** @type {{ id: string, href: string, label: string, icon: string, stage: 'live' | 'preview', view?: string }[]} */
+/** @type {{ id: string, href: string, label: string, icon: string, stage: 'live' | 'preview', view?: string, inMenu?: boolean }[]} */
 export const pages = [
   { id: 'home', href: '/', label: 'Home', icon: 'system-grid', stage: 'live' },
   { id: 'path', href: '/path', label: 'My Path', icon: 'direction', stage: 'live' },
   { id: 'projects', href: '/projects', label: 'My Projects', icon: 'product', stage: 'live' },
   // My Interests is switched off for now. vercel.json redirects /interests to Home meanwhile; remove that redirect when the page returns. To bring it back, remove the two slashes below (the view and data files are kept).
   // { id: 'interests', href: '/interests', label: 'My Interests', icon: 'experience', stage: 'preview', view: 'interests' },
-  // Sticker Wall is built on preview first. Change stage to 'live' only when approved.
-  { id: 'stickers', href: '/stickers', label: 'Stickers', icon: 'experience', stage: 'preview', view: 'stickers' },
+  // Sticker Wall is built on preview first. It is not in the menu (inMenu: false); it is reached from a footer button. Change stage to 'live' only when approved.
+  { id: 'stickers', href: '/stickers', label: 'Stickers', icon: 'experience', stage: 'preview', view: 'stickers', inMenu: false },
   { id: 'brand', href: '/brand', label: 'My Brand', icon: 'identity', stage: 'live' },
   { id: 'contact', href: '/contact', label: 'Contact', icon: 'communication', stage: 'live' },
 ];
@@ -35,7 +35,10 @@ export const showPreviewPages = override === '1' ? true : override === '0' ? fal
 export const isPublished = (page) => page.stage === 'live' || showPreviewPages;
 
 /** Pages that appear in the menu of the current build, in order. */
-export const menuPages = pages.filter(isPublished);
+export const menuPages = pages.filter((p) => isPublished(p) && p.inMenu !== false);
+
+/** Is this page published in the current build? Used for links outside the menu, like the footer. */
+export const isPageLive = (id) => pages.some((p) => p.id === id && isPublished(p));
 
 /** Pages that are not published in this build: their addresses redirect to Home. */
 export const hiddenPages = pages.filter((p) => !isPublished(p));

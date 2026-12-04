@@ -1,70 +1,71 @@
 ---
-// The public Sticker Wall. Phase 01 draws made-up fixture stickers; later phases swap in the published export.
-const buttonClass = 'inline-flex items-center justify-center min-h-11 min-w-11 px-3 border border-carbon bg-chalk font-technical uppercase text-[11px] font-bold hover:bg-carbon hover:text-chalk focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-alpineBlue';
+// The public Sticker Wall: a full-width dark wall of die-cut stickers.
+// With no stickers published it shows an empty state. Made-up test stickers load only with ?fixture=small|medium|large.
+const ctl = 'inline-flex items-center justify-center min-h-11 min-w-11 px-3 border border-chalk/30 bg-carbon/85 text-chalk backdrop-blur font-technical uppercase text-[11px] font-bold hover:bg-chalk hover:text-carbon focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signalYellow';
+const field = 'min-h-11 border border-chalk/30 bg-carbon/85 text-chalk placeholder:text-concrete backdrop-blur px-3 text-base focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signalYellow';
 ---
 
-<div id="sw-root" class="pb-10">
-  <p class="mb-4 font-technical uppercase text-[10px] font-bold text-racingRed" id="sw-fixture-note">Test stickers: made-up artwork used to build the wall</p>
-
-  <div class="flex flex-wrap items-end gap-3 mb-4">
-    <label class="flex flex-col gap-1 grow basis-56">
-      <span class="font-technical uppercase text-[10px] font-bold">Search</span>
-      <input id="sw-search" type="search" autocomplete="off" placeholder="Title, tag or category" class="min-h-11 border border-carbon bg-pureWhite px-3 text-base focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-alpineBlue" />
-    </label>
-    <label class="flex flex-col gap-1">
-      <span class="font-technical uppercase text-[10px] font-bold">Category</span>
-      <select id="sw-category" class="min-h-11 border border-carbon bg-pureWhite px-3 text-base focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-alpineBlue">
-        <option value="">All</option>
-      </select>
-    </label>
-    <div class="flex gap-2" role="group" aria-label="Wall controls">
-      <button type="button" id="sw-zoom-out" class={buttonClass} aria-label="Zoom out">&minus;</button>
-      <button type="button" id="sw-zoom-in" class={buttonClass} aria-label="Zoom in">+</button>
-      <button type="button" id="sw-fit" class={buttonClass}>Fit all</button>
-      <button type="button" id="sw-view" class={buttonClass} aria-pressed="false">List view</button>
-    </div>
+<div id="sw-root" class="sw-root relative bg-carbon text-chalk overflow-hidden">
+  <div id="sw-wall" role="region" tabindex="0" aria-label="Sticker wall. Drag to pan, scroll or pinch to zoom, arrow keys to pan, plus and minus to zoom." class="sw-wall relative focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-signalYellow">
+    <div id="sw-layer" class="sw-layer"></div>
   </div>
-  <p id="sw-count" class="mb-3 text-sm" role="status" aria-live="polite"></p>
 
-  <div class="grid lg:grid-cols-[1fr_18rem] gap-4 items-start">
+  <div id="sw-empty" class="absolute inset-0 grid place-items-center text-center px-6 pointer-events-none" hidden>
     <div>
-      <div id="sw-wall" role="region" tabindex="0" aria-label="Sticker wall. Drag to pan, scroll or pinch to zoom, arrow keys to pan, plus and minus to zoom." class="sw-wall relative overflow-hidden border border-concrete bg-pureWhite focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-alpineBlue">
-        <div id="sw-layer" class="sw-layer"></div>
-      </div>
-      <div id="sw-list-wrap" hidden>
-        <ul id="sw-list" class="grid sm:grid-cols-2 gap-2 max-h-[72svh] overflow-auto border border-concrete bg-pureWhite p-2"></ul>
-      </div>
+      <p class="m-0 font-display font-extrabold uppercase text-3xl md:text-5xl leading-none">The wall is empty<span class="text-signalYellow">.</span></p>
+      <p class="mt-4 mx-auto max-w-sm text-concrete">Stickers are added one at a time, by hand. Check back as the collection grows.</p>
     </div>
-
-    <aside id="sw-detail" class="border border-concrete border-t-[3px] border-t-carbon bg-chalk p-4 min-h-24" aria-live="polite">
-      <p class="m-0 text-sm" id="sw-detail-empty">Select a sticker to see its details.</p>
-      <div id="sw-detail-body" hidden>
-        <img id="sw-detail-img" alt="" class="w-24 h-24 mb-3" />
-        <p id="sw-detail-cat" class="m-0 font-technical uppercase text-[10px] font-bold text-racingRed"></p>
-        <h2 id="sw-detail-title" class="m-0 font-display font-extrabold uppercase text-xl leading-tight"></h2>
-        <p id="sw-detail-desc" class="mt-2 text-sm"></p>
-        <p id="sw-detail-tags" class="mt-2 text-xs font-technical uppercase"></p>
-        <div class="mt-3 flex gap-2 flex-wrap">
-          <button type="button" id="sw-show" class={buttonClass}>Show on wall</button>
-          <button type="button" id="sw-close" class={buttonClass}>Close</button>
-        </div>
-      </div>
-    </aside>
   </div>
+
+  <div class="absolute left-0 right-0 top-0 p-3 md:p-5 flex flex-wrap items-center gap-3 pointer-events-none">
+    <h1 class="m-0 mr-auto pointer-events-auto font-display font-extrabold uppercase text-xl md:text-2xl leading-none">Sticker Wall <span id="sw-count" class="ml-2 font-technical text-[11px] font-bold text-concrete" role="status" aria-live="polite"></span></h1>
+    <div id="sw-filters" class="flex gap-2 pointer-events-auto grow md:grow-0">
+      <label class="grow md:grow-0"><span class="sr-only">Search stickers</span><input id="sw-search" type="search" autocomplete="off" placeholder="Search" class={field + ' w-full md:w-56'} /></label>
+      <label><span class="sr-only">Category</span><select id="sw-category" class={field}><option value="">All</option></select></label>
+      <button type="button" id="sw-view" class={ctl} aria-pressed="false">List</button>
+    </div>
+  </div>
+
+  <div id="sw-zoom" class="absolute right-3 bottom-3 md:right-5 md:bottom-5 flex gap-2" role="group" aria-label="Wall controls">
+    <button type="button" id="sw-zoom-out" class={ctl} aria-label="Zoom out">&minus;</button>
+    <button type="button" id="sw-zoom-in" class={ctl} aria-label="Zoom in">+</button>
+    <button type="button" id="sw-fit" class={ctl}>Fit</button>
+  </div>
+  <p id="sw-fixture-note" class="absolute left-3 bottom-3 md:left-5 md:bottom-5 m-0 font-technical uppercase text-[10px] font-bold text-signalYellow pointer-events-none" hidden></p>
+
+  <div id="sw-list-wrap" class="absolute inset-0 overflow-auto bg-carbon pt-28 md:pt-24 px-3 md:px-5 pb-6" hidden>
+    <ul id="sw-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2 max-w-6xl mx-auto"></ul>
+  </div>
+
+  <aside id="sw-tag" class="sw-tag absolute z-10 bg-chalk text-carbon p-4 shadow-2xl" aria-live="polite" hidden>
+    <button type="button" id="sw-close" class="absolute right-1 top-1 inline-flex items-center justify-center min-h-11 min-w-11 text-lg leading-none hover:text-racingRed focus-visible:outline focus-visible:outline-2 focus-visible:outline-alpineBlue" aria-label="Close details">&times;</button>
+    <p id="sw-detail-cat" class="m-0 pr-10 font-technical uppercase text-[10px] font-bold text-racingRed"></p>
+    <h2 id="sw-detail-title" class="m-0 pr-10 font-display font-extrabold uppercase text-lg leading-tight"></h2>
+    <p id="sw-detail-desc" class="mt-2 mb-0 text-sm"></p>
+    <p id="sw-detail-tags" class="mt-2 mb-0 text-[11px] font-technical uppercase text-carbon/70"></p>
+  </aside>
 </div>
 
 <style is:global>
-  .sw-wall { height: min(72svh, 720px); touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+  .sw-root [hidden] { display: none !important; }
+  .sw-root { height: max(30rem, calc(100svh - 4.5rem)); background-image: radial-gradient(rgba(244,244,244,0.07) 1px, transparent 1px); background-size: 28px 28px; }
+  .sw-wall { height: 100%; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
   .sw-wall.dragging { cursor: grabbing; }
   .sw-layer { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
   .sw-s { position: absolute; left: 0; top: 0; padding: 0; margin: 0; border: 0; background: none; cursor: pointer; transition: opacity 0.15s; }
   .sw-s img { width: 100%; height: 100%; display: block; pointer-events: none; -webkit-user-drag: none; }
-  .sw-s.dim { opacity: 0.12; }
-  .sw-s.sel { filter: drop-shadow(0 0 0 #141414) drop-shadow(0 0 6px #E4BD25); z-index: 99999 !important; }
+  /* Die-cut look: a white edge and a soft shadow. Skipped when many are on screen, to keep dragging smooth. */
+  .sw-layer.rich .sw-s img { filter: drop-shadow(1.5px 0 0 #F4F4F4) drop-shadow(-1.5px 0 0 #F4F4F4) drop-shadow(0 1.5px 0 #F4F4F4) drop-shadow(0 -1.5px 0 #F4F4F4) drop-shadow(0 4px 6px rgba(0,0,0,0.55)); }
+  .sw-s.dim { opacity: 0.15; }
+  .sw-s.sel img { filter: drop-shadow(0 0 0 #F4F4F4) drop-shadow(0 0 10px #E4BD25) drop-shadow(0 0 3px #E4BD25) !important; }
+  .sw-s.sel { z-index: 99999 !important; }
+  .sw-tag { width: 16rem; max-width: calc(100% - 1.5rem); border-top: 3px solid #E4BD25; }
+  @media (max-width: 639px) { .sw-tag { left: 0.75rem !important; right: 0.75rem; top: auto !important; bottom: 4.5rem; width: auto; max-width: none; } }
   @media (prefers-reduced-motion: reduce) { .sw-s { transition: none; } }
 </style>
 
 <script>
+  import publishedManifest from '../data/sticker-wall/manifest.json';
   import { makeFixture, FIXTURE_SIZES, type FixtureSize } from '../lib/sticker-wall/fixtures';
   import { assertManifest } from '../lib/sticker-wall/schema';
   import { SpatialIndex } from '../lib/sticker-wall/spatial-index';
@@ -77,10 +78,11 @@ const buttonClass = 'inline-flex items-center justify-center min-h-11 min-w-11 p
   const wall = $('sw-wall');
   const layer = $('sw-layer');
 
+  // Real stickers come from the published manifest. Test stickers appear only when asked for in the address (?fixture=small).
   const param = new URLSearchParams(location.search).get('fixture') as FixtureSize | null;
-  const size: FixtureSize = param && param in FIXTURE_SIZES ? param : 'small';
+  const size = (param && param in FIXTURE_SIZES ? param : null) as FixtureSize | null;
   const t0 = performance.now();
-  const manifest = assertManifest(makeFixture(FIXTURE_SIZES[size]));
+  const manifest = assertManifest(size ? makeFixture(FIXTURE_SIZES[size]) : publishedManifest);
   const genMs = performance.now() - t0;
   const stickers = manifest.stickers;
   const byId = new Map(stickers.map((s) => [s.id, s]));
@@ -90,7 +92,15 @@ const buttonClass = 'inline-flex items-center justify-center min-h-11 min-w-11 p
     index.add(s);
     all = unionRect(all, bounds(s.placement));
   }
-  $('sw-fixture-note').textContent = `Test stickers (${stickers.length}): made-up artwork used to build the wall`;
+  if (size) {
+    $('sw-fixture-note').hidden = false;
+    $('sw-fixture-note').textContent = `Test stickers (${stickers.length}): made-up artwork`;
+  }
+  if (!stickers.length) {
+    $('sw-empty').hidden = false;
+    $('sw-filters').hidden = true;
+    $('sw-zoom').hidden = true;
+  }
 
   const categories = [...new Set(stickers.map((s) => s.category).filter(Boolean))] as string[];
   const catSelect = $<HTMLSelectElement>('sw-category');
@@ -175,6 +185,8 @@ const buttonClass = 'inline-flex items-center justify-center min-h-11 min-w-11 p
         nodes.delete(id);
       }
     }
+    layer.classList.toggle('rich', nodes.size <= 600);
+    placeTag();
     (window as any).__stickerWall = { visibleNodes: nodes.size, inView: visible.length, total: stickers.length, zoom: cam.zoom, genMs, size };
   }
 
@@ -277,13 +289,13 @@ const buttonClass = 'inline-flex items-center justify-center min-h-11 min-w-11 p
   function refresh() {
     const found = searchStickers(stickers, search.value, catSelect.value);
     matches = new Set(found.map((s) => s.id));
-    count.textContent = search.value || catSelect.value ? `${found.length} of ${stickers.length} stickers match` : `${stickers.length} stickers`;
+    count.textContent = !stickers.length ? '' : search.value || catSelect.value ? `${found.length} of ${stickers.length}` : String(stickers.length);
     list.replaceChildren(
       ...found.slice(0, 400).map((s) => {
         const li = document.createElement('li');
         const b = document.createElement('button');
         b.type = 'button';
-        b.className = 'flex w-full items-center gap-3 min-h-11 border border-concrete bg-chalk p-2 text-left hover:border-carbon focus-visible:outline focus-visible:outline-2 focus-visible:outline-alpineBlue';
+        b.className = 'flex w-full items-center gap-3 min-h-11 border border-chalk/20 bg-chalk text-carbon p-2 text-left hover:border-signalYellow focus-visible:outline focus-visible:outline-2 focus-visible:outline-signalYellow';
         const img = document.createElement('img');
         img.src = s.image.src;
         img.alt = '';
@@ -307,43 +319,53 @@ const buttonClass = 'inline-flex items-center justify-center min-h-11 min-w-11 p
     listMode = listOn;
     wall.hidden = listOn;
     listWrap.hidden = !listOn;
-    viewBtn.textContent = listOn ? 'Wall view' : 'List view';
+    viewBtn.textContent = listOn ? 'Wall' : 'List';
     viewBtn.setAttribute('aria-pressed', String(listOn));
     if (!listOn) schedule();
   }
   viewBtn.addEventListener('click', () => setMode(!listMode));
 
+  const tag = $('sw-tag');
   function select(id: string) {
     const s = byId.get(id);
     if (!s) return;
     selected = id;
-    $('sw-detail-empty').hidden = true;
-    $('sw-detail-body').hidden = false;
-    const img = $<HTMLImageElement>('sw-detail-img');
-    img.src = s.image.src;
+    if (listMode) setMode(false);
+    cam = { ...cam, x: s.placement.x, y: s.placement.y, zoom: Math.max(cam.zoom, 0.9) };
     $('sw-detail-cat').textContent = s.category ?? '';
     $('sw-detail-title').textContent = s.title ?? 'Sticker';
     $('sw-detail-desc').textContent = s.description ?? '';
+    $('sw-detail-desc').hidden = !s.description;
     $('sw-detail-tags').textContent = (s.tags ?? []).map((t) => '#' + t).join('  ');
+    tag.hidden = false;
     schedule();
   }
   function close() {
     selected = null;
-    $('sw-detail-empty').hidden = false;
-    $('sw-detail-body').hidden = true;
+    tag.hidden = true;
     schedule();
   }
-  $('sw-close').addEventListener('click', close);
-  $('sw-show').addEventListener('click', () => {
-    const s = selected && byId.get(selected);
+  // The caption tag sits beside its sticker and follows it as the wall moves; on phones it is a bottom sheet (see the CSS).
+  function placeTag() {
+    if (tag.hidden || !selected) return;
+    const s = byId.get(selected);
     if (!s) return;
-    setMode(false);
-    cam = { x: s.placement.x, y: s.placement.y, zoom: clampZoom(1) };
-    schedule();
-    wall.focus();
-  });
+    const { w, h } = screen();
+    const sx = w / 2 + (s.placement.x - cam.x) * cam.zoom;
+    const sy = h / 2 + (s.placement.y - cam.y) * cam.zoom;
+    const half = (s.placement.width * cam.zoom) / 2;
+    const tw = tag.offsetWidth;
+    const th = tag.offsetHeight;
+    let left = sx + half + 14;
+    if (left + tw > w - 12) left = Math.max(12, sx - half - 14 - tw);
+    const top = Math.min(Math.max(72, sy - th / 2), Math.max(72, h - th - 12));
+    tag.style.left = left + 'px';
+    tag.style.top = top + 'px';
+  }
+  $('sw-close').addEventListener('click', close);
 
   new ResizeObserver(schedule).observe(wall);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && selected) close(); });
   refresh();
   fit();
 </script>
