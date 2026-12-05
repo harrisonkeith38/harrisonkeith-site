@@ -1,8 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
+import UnderConstruction from '../components/UnderConstruction.astro';
+import { underConstruction } from '../data/site-mode.mjs';
 ---
 
+{underConstruction ? <UnderConstruction /> : (
 <Layout title="Harrison Keith">
   <section class="hero">
     <div class="copy">
@@ -46,6 +49,7 @@ import Icon from '../components/Icon.astro';
     </div>
   </section>
 </Layout>
+)}
 
 <style>
   .hero { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 4rem 1.5rem 2rem; overflow-x: clip; }

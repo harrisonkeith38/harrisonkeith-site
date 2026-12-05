@@ -1,6 +1,11 @@
 {
   "redirects": [
     {
+      "source": "/((?!_astro/|brand/.|brand-mode/.|images/|stickers/.|favicon\\.png|favicon\\.svg|og\\.png|robots\\.txt).+)",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/(about|connect)",
       "destination": "/",
       "permanent": false
@@ -19,6 +24,17 @@
       "source": "/timeline",
       "destination": "/path",
       "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,44 @@
+---
+// A standalone holding page: no menu, no footer, nothing to click. Shown at every address while the site is hidden.
+import '@fontsource-variable/martian-mono/wdth.css';
+import '../styles/global.css';
+---
+
+<!doctype html>
+<html lang="en" class="bg-chalk text-carbon antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preconnect" href="https://api.fontshare.com" />
+    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=panchang@700,800&display=swap" />
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" />
+    <title>Harrison Keith · Under construction</title>
+    <meta name="description" content="This site is being rebuilt. Back soon." />
+  </head>
+  <body class="min-h-screen flex flex-col text-carbon font-sans bg-topography">
+    <main class="flex-grow grid place-items-center px-6 py-16">
+      <div class="w-full max-w-xl text-center">
+        <img src="/brand/hk-lockup.png" alt="Harrison Keith" width="847" height="321" class="w-56 h-auto mx-auto" />
+
+        <div class="tape mt-12" aria-hidden="true"></div>
+
+        <h1 class="mt-10 font-display font-extrabold uppercase text-3xl sm:text-5xl leading-tight">Under construction</h1>
+
+        <p class="mt-6 text-lg">Something better is on the way. Back soon.</p>
+
+        <div class="tape mt-12" aria-hidden="true"></div>
+      </div>
+    </main>
+  </body>
+</html>
+
+<style>
+  /* caution tape at the -12 degree angle of the HK mark */
+  .tape {
+    height: 0.9rem;
+    background: repeating-linear-gradient(-12deg, #e4bd25 0 1.1rem, #141414 1.1rem 2.2rem);
+  }
+</style>
