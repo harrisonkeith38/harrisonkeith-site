@@ -4,6 +4,7 @@
 import { pages, isPublished } from '../data/pages.mjs';
 import ProjectsView from '../views/ProjectsView.astro';
 import InterestsView from '../views/InterestsView.astro';
+import StickersView from '../views/StickersView.astro';
 
 export function getStaticPaths() {
   return pages
@@ -11,12 +12,7 @@ export function getStaticPaths() {
     .map((p) => ({ params: { section: p.href.slice(1) }, props: { view: p.view } }));
 }
 
-declare const __SHOW_PREVIEW_PAGES__: boolean;
-
-// Preview-only views are imported only when this build shows preview pages, so a production build does not
-// carry their code at all (checked by scripts/sticker-scan.mjs).
-const views: Record<string, any> = { projects: ProjectsView, interests: InterestsView };
-if (__SHOW_PREVIEW_PAGES__) views.stickers = (await import('../views/StickersView.astro')).default;
+const views: Record<string, any> = { projects: ProjectsView, interests: InterestsView, stickers: StickersView };
 const { view } = Astro.props as { view: string };
 const View = views[view];
 ---

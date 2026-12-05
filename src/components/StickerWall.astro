@@ -66,7 +66,8 @@ const field = 'min-h-11 border border-chalk/30 bg-carbon/85 text-chalk placehold
 
 <script>
   import publishedManifest from '../data/sticker-wall/manifest.json';
-  import { makeFixture, FIXTURE_SIZES, type FixtureSize } from '../lib/sticker-wall/fixtures';
+  import type { FixtureSize } from '../lib/sticker-wall/fixtures';
+  declare const __SHOW_PREVIEW_PAGES__: boolean;
   import { assertManifest } from '../lib/sticker-wall/schema';
   import { SpatialIndex } from '../lib/sticker-wall/spatial-index';
   import { bounds, unionRect } from '../lib/sticker-wall/geometry';
@@ -78,11 +79,20 @@ const field = 'min-h-11 border border-chalk/30 bg-carbon/85 text-chalk placehold
   const wall = $('sw-wall');
   const layer = $('sw-layer');
 
-  // Real stickers come from the published manifest. Test stickers appear only when asked for in the address (?fixture=small).
+  // Real stickers come from the published manifest. Test stickers exist only on previews and your computer
+  // (they are left out of the production build) and appear only when asked for in the address (?fixture=small).
   const param = new URLSearchParams(location.search).get('fixture') as FixtureSize | null;
-  const size = (param && param in FIXTURE_SIZES ? param : null) as FixtureSize | null;
   const t0 = performance.now();
-  const manifest = assertManifest(size ? makeFixture(FIXTURE_SIZES[size]) : publishedManifest);
+  let size: FixtureSize | null = null;
+  let source: unknown = publishedManifest;
+  if (__SHOW_PREVIEW_PAGES__ && param) {
+    const { makeFixture, FIXTURE_SIZES } = await import('../lib/sticker-wall/fixtures');
+    if (param in FIXTURE_SIZES) {
+      size = param;
+      source = makeFixture(FIXTURE_SIZES[param]);
+    }
+  }
+  const manifest = assertManifest(source);
   const genMs = performance.now() - t0;
   const stickers = manifest.stickers;
   const byId = new Map(stickers.map((s) => [s.id, s]));

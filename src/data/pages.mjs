@@ -20,8 +20,8 @@ export const pages = [
   { id: 'projects', href: '/projects', label: 'My Projects', icon: 'product', stage: 'live' },
   // My Interests is switched off for now. vercel.json redirects /interests to Home meanwhile; remove that redirect when the page returns. To bring it back, remove the two slashes below (the view and data files are kept).
   // { id: 'interests', href: '/interests', label: 'My Interests', icon: 'experience', stage: 'preview', view: 'interests' },
-  // Sticker Wall is built on preview first. It is not in the menu (inMenu: false); it is reached from a footer button. Change stage to 'live' only when approved.
-  { id: 'stickers', href: '/stickers', label: 'Stickers', icon: 'experience', stage: 'preview', view: 'stickers', inMenu: false },
+  // Sticker Wall went live 2026-12-05. It is not in the menu (inMenu: false); it is reached from a footer button. Change stage to 'live' only when approved.
+  { id: 'stickers', href: '/stickers', label: 'Stickers', icon: 'experience', stage: 'live', view: 'stickers', inMenu: false },
   { id: 'brand', href: '/brand', label: 'My Brand', icon: 'identity', stage: 'live' },
   { id: 'contact', href: '/contact', label: 'Contact', icon: 'communication', stage: 'live' },
 ];
