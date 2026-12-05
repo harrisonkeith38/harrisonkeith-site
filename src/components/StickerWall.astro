@@ -2,7 +2,6 @@
 // The public Sticker Wall: a full-width dark wall of die-cut stickers.
 // With no stickers published it shows an empty state. Made-up test stickers load only with ?fixture=small|medium|large.
 const ctl = 'inline-flex items-center justify-center min-h-11 min-w-11 px-3 border border-chalk/30 bg-carbon/85 text-chalk backdrop-blur font-technical uppercase text-[11px] font-bold hover:bg-chalk hover:text-carbon focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signalYellow';
-const field = 'min-h-11 border border-chalk/30 bg-carbon/85 text-chalk placeholder:text-concrete backdrop-blur px-3 text-base focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signalYellow';
 ---
 
 <div id="sw-root" class="sw-root relative bg-carbon text-chalk overflow-hidden">
@@ -18,10 +17,8 @@ const field = 'min-h-11 border border-chalk/30 bg-carbon/85 text-chalk placehold
   </div>
 
   <div class="absolute left-0 right-0 top-0 p-3 md:p-5 flex flex-wrap items-center gap-3 pointer-events-none">
-    <h1 class="m-0 mr-auto pointer-events-auto font-display font-extrabold uppercase text-xl md:text-2xl leading-none">Sticker Wall <span id="sw-count" class="ml-2 font-technical text-[11px] font-bold text-concrete" role="status" aria-live="polite"></span></h1>
+    <h1 class="m-0 mr-auto pointer-events-auto font-display font-extrabold uppercase text-xl md:text-2xl leading-none">Sticker Wall</h1>
     <div id="sw-filters" class="flex gap-2 pointer-events-auto grow md:grow-0">
-      <label class="grow md:grow-0"><span class="sr-only">Search stickers</span><input id="sw-search" type="search" autocomplete="off" placeholder="Search" class={field + ' w-full md:w-56'} /></label>
-      <label><span class="sr-only">Category</span><select id="sw-category" class={field}><option value="">All</option></select></label>
       <button type="button" id="sw-view" class={ctl} aria-pressed="false">List</button>
     </div>
   </div>
@@ -72,7 +69,6 @@ const field = 'min-h-11 border border-chalk/30 bg-carbon/85 text-chalk placehold
   import { SpatialIndex } from '../lib/sticker-wall/spatial-index';
   import { bounds, unionRect } from '../lib/sticker-wall/geometry';
   import { fitRect, visibleRect, zoomAt, clampZoom, type Camera } from '../lib/sticker-wall/viewport';
-  import { searchStickers } from '../lib/sticker-wall/search';
   import type { PublicStickerV1, WorldRect } from '../lib/sticker-wall/types';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -112,9 +108,6 @@ const field = 'min-h-11 border border-chalk/30 bg-carbon/85 text-chalk placehold
     $('sw-zoom').hidden = true;
   }
 
-  const categories = [...new Set(stickers.map((s) => s.category).filter(Boolean))] as string[];
-  const catSelect = $<HTMLSelectElement>('sw-category');
-  categories.sort().forEach((c) => catSelect.append(new Option(c, c)));
 
   let cam: Camera = { x: 0, y: 0, zoom: 1 };
   let matches = new Set(stickers.map((s) => s.id));
@@ -288,18 +281,14 @@ const field = 'min-h-11 border border-chalk/30 bg-carbon/85 text-chalk placehold
   $('sw-zoom-out').addEventListener('click', () => zoomBy(1 / 1.4));
   $('sw-fit').addEventListener('click', fit);
 
-  // ---- search, filter, list view, details
-  const search = $<HTMLInputElement>('sw-search');
+  // ---- list view (a keyboard-friendly alternative to the wall) and details
   const list = $('sw-list');
-  const count = $('sw-count');
   const viewBtn = $('sw-view');
   const listWrap = $('sw-list-wrap');
   let listMode = false;
 
   function refresh() {
-    const found = searchStickers(stickers, search.value, catSelect.value);
-    matches = new Set(found.map((s) => s.id));
-    count.textContent = !stickers.length ? '' : search.value || catSelect.value ? `${found.length} of ${stickers.length}` : String(stickers.length);
+    const found = stickers;
     list.replaceChildren(
       ...found.slice(0, 400).map((s) => {
         const li = document.createElement('li');
@@ -322,8 +311,6 @@ const field = 'min-h-11 border border-chalk/30 bg-carbon/85 text-chalk placehold
     );
     schedule();
   }
-  search.addEventListener('input', refresh);
-  catSelect.addEventListener('change', refresh);
 
   function setMode(listOn: boolean) {
     listMode = listOn;
@@ -347,7 +334,8 @@ const field = 'min-h-11 border border-chalk/30 bg-carbon/85 text-chalk placehold
     $('sw-detail-desc').textContent = s.description ?? '';
     $('sw-detail-desc').hidden = !s.description;
     $('sw-detail-tags').textContent = (s.tags ?? []).map((t) => '#' + t).join('  ');
-    tag.hidden = false;
+    // With no title, description, category or tags there is nothing to show, so only the sticker is highlighted.
+    tag.hidden = !(s.title || s.description || s.category || (s.tags && s.tags.length));
     schedule();
   }
   function close() {

@@ -5,7 +5,6 @@
   "stickers": [
     {
       "id": "st-00001",
-      "title": "Ironman Texas",
       "tags": [
         "races"
       ],
@@ -26,7 +25,6 @@
     },
     {
       "id": "st-00002",
-      "title": "PowerBar logo",
       "image": {
         "src": "/stickers/st-00002-6fad94c0.webp",
         "width": 720,
@@ -43,7 +41,6 @@
     },
     {
       "id": "st-00003",
-      "title": "Clarks Pump",
       "image": {
         "src": "/stickers/st-00003-050c987d.webp",
         "width": 720,
@@ -60,7 +57,6 @@
     },
     {
       "id": "st-00004",
-      "title": "MJs logo",
       "image": {
         "src": "/stickers/st-00004-0439a431.webp",
         "width": 400,
@@ -77,7 +73,6 @@
     },
     {
       "id": "st-00005",
-      "title": "ATXTC logo",
       "image": {
         "src": "/stickers/st-00005-dc81c024.webp",
         "width": 447,
@@ -94,7 +89,6 @@
     },
     {
       "id": "st-00006",
-      "title": "Turtlebox logo",
       "image": {
         "src": "/stickers/st-00006-0e4ab600.webp",
         "width": 358,
@@ -111,7 +105,6 @@
     },
     {
       "id": "st-00007",
-      "title": "Richwhat",
       "image": {
         "src": "/stickers/st-00007-ed893565.webp",
         "width": 720,
@@ -128,7 +121,6 @@
     },
     {
       "id": "st-00008",
-      "title": "Stripers logo",
       "image": {
         "src": "/stickers/st-00008-dfc17f2c.webp",
         "width": 700,
@@ -145,7 +137,6 @@
     },
     {
       "id": "st-00009",
-      "title": "Horsemen Football",
       "image": {
         "src": "/stickers/st-00009-3372458b.webp",
         "width": 300,
@@ -162,7 +153,6 @@
     },
     {
       "id": "st-00010",
-      "title": "BAF logo",
       "image": {
         "src": "/stickers/st-00010-1c367401.webp",
         "width": 395,
@@ -179,7 +169,6 @@
     },
     {
       "id": "st-00011",
-      "title": "CD Central Logo",
       "image": {
         "src": "/stickers/st-00011-d68687ae.webp",
         "width": 322,
@@ -196,7 +185,6 @@
     },
     {
       "id": "st-00012",
-      "title": "Keeneland logo",
       "image": {
         "src": "/stickers/st-00012-b9e4bb49.webp",
         "width": 300,
@@ -213,7 +201,6 @@
     },
     {
       "id": "st-00013",
-      "title": "Bushwood logo",
       "image": {
         "src": "/stickers/st-00013-bdd3f6bd.webp",
         "width": 662,
@@ -230,7 +217,6 @@
     },
     {
       "id": "st-00014",
-      "title": "MTN Hardwear",
       "image": {
         "src": "/stickers/st-00014-d91a5c80.webp",
         "width": 720,
@@ -247,7 +233,6 @@
     },
     {
       "id": "st-00015",
-      "title": "Mammut",
       "image": {
         "src": "/stickers/st-00015-b1f15c88.webp",
         "width": 720,
@@ -264,7 +249,6 @@
     },
     {
       "id": "st-00016",
-      "title": "Slurggers Logo",
       "image": {
         "src": "/stickers/st-00016-afe043f4.webp",
         "width": 720,
@@ -281,7 +265,6 @@
     },
     {
       "id": "st-00017",
-      "title": "Preds logo",
       "image": {
         "src": "/stickers/st-00017-f954b176.webp",
         "width": 720,
@@ -298,7 +281,6 @@
     },
     {
       "id": "st-00018",
-      "title": "Wizards Logo",
       "image": {
         "src": "/stickers/st-00018-f7d65f3d.webp",
         "width": 720,
@@ -315,7 +297,6 @@
     },
     {
       "id": "st-00019",
-      "title": "Red Sox logo",
       "image": {
         "src": "/stickers/st-00019-8ddad399.webp",
         "width": 720,
@@ -332,7 +313,6 @@
     },
     {
       "id": "st-00020",
-      "title": "Bengals logo",
       "image": {
         "src": "/stickers/st-00020-9e28a55a.webp",
         "width": 673,
@@ -349,7 +329,6 @@
     },
     {
       "id": "st-00021",
-      "title": "Hotspur",
       "image": {
         "src": "/stickers/st-00021-6def281f.webp",
         "width": 360,
@@ -366,7 +345,6 @@
     },
     {
       "id": "st-00022",
-      "title": "Sagrada Familia",
       "image": {
         "src": "/stickers/st-00022-50742dc7.webp",
         "width": 380,
@@ -383,7 +361,6 @@
     },
     {
       "id": "st-00023",
-      "title": "Cota Loga",
       "image": {
         "src": "/stickers/st-00023-fe2ee1e6.webp",
         "width": 720,
@@ -400,7 +377,6 @@
     },
     {
       "id": "st-00024",
-      "title": "Bonaroo logo",
       "image": {
         "src": "/stickers/st-00024-02ccbde3.webp",
         "width": 720,
@@ -417,7 +393,6 @@
     },
     {
       "id": "st-00025",
-      "title": "Mangy Moose logo",
       "image": {
         "src": "/stickers/st-00025-4fc4f5bc.webp",
         "width": 720,
@@ -434,7 +409,6 @@
     },
     {
       "id": "st-00026",
-      "title": "Grizzly Hackle",
       "image": {
         "src": "/stickers/st-00026-243b2bbe.webp",
         "width": 537,
@@ -451,7 +425,6 @@
     },
     {
       "id": "st-00027",
-      "title": "lol",
       "image": {
         "src": "/stickers/st-00027-6d53e038.webp",
         "width": 640,
@@ -468,7 +441,6 @@
     },
     {
       "id": "st-00028",
-      "title": "Concept 2",
       "image": {
         "src": "/stickers/st-00028-6ad9d2e3.webp",
         "width": 720,
@@ -485,7 +457,6 @@
     },
     {
       "id": "st-00029",
-      "title": "OshKosh",
       "image": {
         "src": "/stickers/st-00029-bdb5de91.webp",
         "width": 720,
@@ -502,7 +473,6 @@
     },
     {
       "id": "st-00030",
-      "title": "Air Assault",
       "image": {
         "src": "/stickers/st-00030-0d30bba0.webp",
         "width": 484,
@@ -519,7 +489,6 @@
     },
     {
       "id": "st-00031",
-      "title": "Jackson Hole",
       "image": {
         "src": "/stickers/st-00031-075dfa9c.webp",
         "width": 654,
@@ -536,7 +505,6 @@
     },
     {
       "id": "st-00032",
-      "title": "BTP Flag",
       "image": {
         "src": "/stickers/st-00032-58a8bd20.webp",
         "width": 720,
@@ -553,7 +521,6 @@
     },
     {
       "id": "st-00033",
-      "title": "S Works logo",
       "image": {
         "src": "/stickers/st-00033-85d96dfd.webp",
         "width": 388,
@@ -570,7 +537,6 @@
     },
     {
       "id": "st-00034",
-      "title": "Garmin Logo",
       "image": {
         "src": "/stickers/st-00034-3074d73f.webp",
         "width": 720,
@@ -587,7 +553,6 @@
     },
     {
       "id": "st-00035",
-      "title": "Cadillac F1",
       "image": {
         "src": "/stickers/st-00035-7ad80140.webp",
         "width": 720,
@@ -604,7 +569,6 @@
     },
     {
       "id": "st-00036",
-      "title": "Woodford Reserve",
       "image": {
         "src": "/stickers/st-00036-ae4cecb2.webp",
         "width": 300,
@@ -621,7 +585,6 @@
     },
     {
       "id": "st-00037",
-      "title": "Chelsea Piers fitness",
       "image": {
         "src": "/stickers/st-00037-9ec3c852.webp",
         "width": 720,
@@ -638,7 +601,6 @@
     },
     {
       "id": "st-00038",
-      "title": "MDSQPK",
       "image": {
         "src": "/stickers/st-00038-95ffc0eb.webp",
         "width": 577,
@@ -655,7 +617,6 @@
     },
     {
       "id": "st-00039",
-      "title": "Nike ACG",
       "image": {
         "src": "/stickers/st-00039-27cdac71.webp",
         "width": 720,
@@ -672,7 +633,6 @@
     },
     {
       "id": "st-00040",
-      "title": "Nike ACG",
       "image": {
         "src": "/stickers/st-00040-e334c264.webp",
         "width": 218,
@@ -689,7 +649,6 @@
     },
     {
       "id": "st-00041",
-      "title": "Hi Ibiza",
       "image": {
         "src": "/stickers/st-00041-57d253c6.webp",
         "width": 720,
@@ -706,7 +665,6 @@
     },
     {
       "id": "st-00042",
-      "title": "Ushuaia",
       "image": {
         "src": "/stickers/st-00042-ecbcbd7a.webp",
         "width": 474,
@@ -723,7 +681,6 @@
     },
     {
       "id": "st-00043",
-      "title": "Red Rocks",
       "image": {
         "src": "/stickers/st-00043-f150978d.webp",
         "width": 250,
@@ -740,7 +697,6 @@
     },
     {
       "id": "st-00044",
-      "title": "Taco Surf logo",
       "image": {
         "src": "/stickers/st-00044-5fe7fbe0.webp",
         "width": 720,
@@ -757,7 +713,6 @@
     },
     {
       "id": "st-00045",
-      "title": "Barca",
       "image": {
         "src": "/stickers/st-00045-0b1f386f.webp",
         "width": 246,
@@ -774,7 +729,6 @@
     },
     {
       "id": "st-00047",
-      "title": "Skoal Cherry",
       "image": {
         "src": "/stickers/st-00047-b742f0f6.webp",
         "width": 447,
@@ -791,7 +745,6 @@
     },
     {
       "id": "st-00048",
-      "title": "Bleekers St",
       "image": {
         "src": "/stickers/st-00048-fd44a11c.webp",
         "width": 720,
@@ -808,7 +761,6 @@
     },
     {
       "id": "st-00049",
-      "title": "Cooperstown",
       "image": {
         "src": "/stickers/st-00049-15c98fa0.webp",
         "width": 462,
@@ -825,7 +777,6 @@
     },
     {
       "id": "st-00050",
-      "title": "SLBR Logo medium",
       "image": {
         "src": "/stickers/st-00050-f7106f39.webp",
         "width": 290,
@@ -842,7 +793,6 @@
     },
     {
       "id": "st-00051",
-      "title": "Miguels Pizza",
       "image": {
         "src": "/stickers/st-00051-c0d992c5.webp",
         "width": 209,
@@ -859,7 +809,6 @@
     },
     {
       "id": "st-00052",
-      "title": "Jeep logo",
       "image": {
         "src": "/stickers/st-00052-4e450c6b.webp",
         "width": 583,
@@ -876,7 +825,6 @@
     },
     {
       "id": "st-00053",
-      "title": "Reptile Zoo",
       "image": {
         "src": "/stickers/st-00053-71db3111.webp",
         "width": 254,
@@ -893,7 +841,6 @@
     },
     {
       "id": "st-00054",
-      "title": "Snakes",
       "image": {
         "src": "/stickers/st-00054-9bcbb617.webp",
         "width": 359,
@@ -910,7 +857,6 @@
     },
     {
       "id": "st-00055",
-      "title": "Rush logo",
       "image": {
         "src": "/stickers/st-00055-e13a6be0.webp",
         "width": 351,
@@ -927,7 +873,6 @@
     },
     {
       "id": "st-00056",
-      "title": "Hammers",
       "image": {
         "src": "/stickers/st-00056-5236943e.webp",
         "width": 613,
@@ -944,7 +889,6 @@
     },
     {
       "id": "st-00057",
-      "title": "Dead Bears",
       "image": {
         "src": "/stickers/st-00057-48a2f896.webp",
         "width": 687,
@@ -961,7 +905,6 @@
     },
     {
       "id": "st-00058",
-      "title": "Stealie",
       "image": {
         "src": "/stickers/st-00058-e95e2ae3.webp",
         "width": 720,
@@ -978,7 +921,6 @@
     },
     {
       "id": "st-00059",
-      "title": "Flying Tiger",
       "image": {
         "src": "/stickers/st-00059-1d184965.webp",
         "width": 567,
@@ -995,7 +937,6 @@
     },
     {
       "id": "st-00060",
-      "title": "Moosejaw",
       "image": {
         "src": "/stickers/st-00060-73e0ad30.webp",
         "width": 720,
@@ -1012,7 +953,6 @@
     },
     {
       "id": "st-00061",
-      "title": "Patagonia Logo",
       "image": {
         "src": "/stickers/st-00061-9410b9f8.webp",
         "width": 551,
@@ -1029,7 +969,6 @@
     },
     {
       "id": "st-00062",
-      "title": "Black Diamond",
       "image": {
         "src": "/stickers/st-00062-a20c7aac.webp",
         "width": 273,
@@ -1046,7 +985,6 @@
     },
     {
       "id": "st-00063",
-      "title": "Stone Street Farm",
       "image": {
         "src": "/stickers/st-00063-55687e6f.webp",
         "width": 720,
@@ -1063,7 +1001,6 @@
     },
     {
       "id": "st-00064",
-      "title": "Lexington Legends",
       "image": {
         "src": "/stickers/st-00064-f1963433.webp",
         "width": 720,
@@ -1080,7 +1017,6 @@
     },
     {
       "id": "st-00065",
-      "title": "Legends Logo",
       "image": {
         "src": "/stickers/st-00065-334a4e10.webp",
         "width": 504,
@@ -1097,7 +1033,6 @@
     },
     {
       "id": "st-00066",
-      "title": "Bluegrass 10k",
       "image": {
         "src": "/stickers/st-00066-785e89bf.webp",
         "width": 199,
@@ -1114,7 +1049,6 @@
     },
     {
       "id": "st-00067",
-      "title": "Horse Capital",
       "image": {
         "src": "/stickers/st-00067-648bb21b.webp",
         "width": 434,
@@ -1131,7 +1065,6 @@
     },
     {
       "id": "st-00068",
-      "title": "louisville",
       "image": {
         "src": "/stickers/st-00068-67576227.webp",
         "width": 720,
@@ -1148,7 +1081,6 @@
     },
     {
       "id": "st-00069",
-      "title": "IRONMAN 70.3 Dallas Little Elm Logo 7.3.25",
       "image": {
         "src": "/stickers/st-00069-8a59439c.webp",
         "width": 285,
@@ -1165,7 +1097,6 @@
     },
     {
       "id": "st-00070",
-      "title": "Eaglman",
       "image": {
         "src": "/stickers/st-00070-ca4bf7b9.webp",
         "width": 286,
@@ -1182,7 +1113,6 @@
     },
     {
       "id": "st-00071",
-      "title": "images",
       "image": {
         "src": "/stickers/st-00071-4b2694ad.webp",
         "width": 720,
@@ -1199,7 +1129,6 @@
     },
     {
       "id": "st-00072",
-      "title": "BG26.2",
       "image": {
         "src": "/stickers/st-00072-bb75b574.webp",
         "width": 300,
@@ -1216,7 +1145,6 @@
     },
     {
       "id": "st-00073",
-      "title": "Cochran Crappuer",
       "image": {
         "src": "/stickers/st-00073-3866fb8a.webp",
         "width": 340,
@@ -1233,7 +1161,6 @@
     },
     {
       "id": "st-00074",
-      "title": "Explorium",
       "image": {
         "src": "/stickers/st-00074-17915c3a.webp",
         "width": 292,
@@ -1250,7 +1177,6 @@
     },
     {
       "id": "st-00075",
-      "title": "HB logo",
       "image": {
         "src": "/stickers/st-00075-1bad56a2.webp",
         "width": 720,
@@ -1267,7 +1193,6 @@
     },
     {
       "id": "st-00076",
-      "title": "Blades Logo",
       "image": {
         "src": "/stickers/st-00076-86f110bf.webp",
         "width": 428,
@@ -1284,7 +1209,6 @@
     },
     {
       "id": "st-00077",
-      "title": "Ice Bats",
       "image": {
         "src": "/stickers/st-00077-9437e7d1.webp",
         "width": 360,
@@ -1301,7 +1225,6 @@
     },
     {
       "id": "st-00078",
-      "title": "Hi Sticker",
       "image": {
         "src": "/stickers/st-00078-7e4ed9e7.webp",
         "width": 492,
@@ -1318,7 +1241,6 @@
     },
     {
       "id": "st-00079",
-      "title": "BKFS Club",
       "image": {
         "src": "/stickers/st-00079-9eb07545.webp",
         "width": 331,
@@ -1335,7 +1257,6 @@
     },
     {
       "id": "st-00080",
-      "title": "Keen",
       "image": {
         "src": "/stickers/st-00080-9acba599.webp",
         "width": 720,
@@ -1352,7 +1273,6 @@
     },
     {
       "id": "st-00081",
-      "title": "Gary Yamoto Baits",
       "image": {
         "src": "/stickers/st-00081-f5ab0c51.webp",
         "width": 720,
@@ -1369,7 +1289,6 @@
     },
     {
       "id": "st-00082",
-      "title": "Sturgill",
       "image": {
         "src": "/stickers/st-00082-7eebd81c.webp",
         "width": 720,
@@ -1386,7 +1305,6 @@
     },
     {
       "id": "st-00083",
-      "title": "Cool Runnings",
       "image": {
         "src": "/stickers/st-00083-400c1b1a.webp",
         "width": 720,
@@ -1403,7 +1321,6 @@
     },
     {
       "id": "st-00084",
-      "title": "Lobster",
       "image": {
         "src": "/stickers/st-00084-86d89651.webp",
         "width": 720,
@@ -1420,7 +1337,6 @@
     },
     {
       "id": "st-00085",
-      "title": "Kermit the Frog",
       "image": {
         "src": "/stickers/st-00085-977757b5.webp",
         "width": 495,
@@ -1437,7 +1353,6 @@
     },
     {
       "id": "st-00086",
-      "title": "Idol",
       "image": {
         "src": "/stickers/st-00086-fb137c02.webp",
         "width": 551,
