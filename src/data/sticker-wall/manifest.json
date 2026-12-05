@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "title": "Sticker Wall",
-  "generatedAt": "2026-12-05T02:47:45.472Z",
+  "generatedAt": "2026-12-05T02:55:14.895Z",
   "stickers": [
     {
       "id": "st-00001",
@@ -79,8 +79,8 @@
         "height": 447
       },
       "placement": {
-        "x": -471.67,
-        "y": -686.5,
+        "x": 839.62,
+        "y": -654.47,
         "width": 150,
         "height": 150,
         "rotationDegrees": 1.95,
@@ -319,8 +319,8 @@
         "height": 442
       },
       "placement": {
-        "x": 1082.03,
-        "y": -378.33,
+        "x": 886.93,
+        "y": -179.82,
         "width": 210,
         "height": 138,
         "rotationDegrees": -8.61,
@@ -351,8 +351,8 @@
         "height": 512
       },
       "placement": {
-        "x": 373.65,
-        "y": 531.42,
+        "x": 350.35,
+        "y": 419.75,
         "width": 111,
         "height": 150,
         "rotationDegrees": -7.34,
@@ -399,8 +399,8 @@
         "height": 259
       },
       "placement": {
-        "x": 192.39,
-        "y": 559.15,
+        "x": 346.9,
+        "y": 558.18,
         "width": 150,
         "height": 54,
         "rotationDegrees": -13.84,
@@ -415,8 +415,8 @@
         "height": 537
       },
       "placement": {
-        "x": 192.71,
-        "y": 714.77,
+        "x": 1272.76,
+        "y": 108.53,
         "width": 150,
         "height": 150,
         "rotationDegrees": 11.97,
@@ -495,8 +495,8 @@
         "height": 182
       },
       "placement": {
-        "x": 894.42,
-        "y": 267.74,
+        "x": 898.72,
+        "y": 287.98,
         "width": 150,
         "height": 42,
         "rotationDegrees": 8.32,
@@ -575,8 +575,8 @@
         "height": 256
       },
       "placement": {
-        "x": -577.16,
-        "y": 6.99,
+        "x": 144.23,
+        "y": -190.56,
         "width": 150,
         "height": 128,
         "rotationDegrees": -12.54,
@@ -607,8 +607,8 @@
         "height": 500
       },
       "placement": {
-        "x": -377.75,
-        "y": 680.55,
+        "x": 722.3,
+        "y": 173.26,
         "width": 150,
         "height": 130,
         "rotationDegrees": -10.43,
@@ -623,8 +623,8 @@
         "height": 597
       },
       "placement": {
-        "x": 361.94,
-        "y": 756.66,
+        "x": 1046.41,
+        "y": -332.06,
         "width": 150,
         "height": 124,
         "rotationDegrees": 4.85,
@@ -655,7 +655,7 @@
         "height": 167
       },
       "placement": {
-        "x": 669.2,
+        "x": 586.15,
         "y": 485.23,
         "width": 150,
         "height": 35,
@@ -703,8 +703,8 @@
         "height": 720
       },
       "placement": {
-        "x": 373.39,
-        "y": -799.63,
+        "x": 348.09,
+        "y": 51.17,
         "width": 105,
         "height": 105,
         "rotationDegrees": -0.74,
@@ -719,8 +719,8 @@
         "height": 249
       },
       "placement": {
-        "x": 864.54,
-        "y": -611.63,
+        "x": 469.26,
+        "y": -254.21,
         "width": 148,
         "height": 150,
         "rotationDegrees": 10.73,
@@ -735,8 +735,8 @@
         "height": 447
       },
       "placement": {
-        "x": -9.94,
-        "y": 679.9,
+        "x": 150.02,
+        "y": 571.61,
         "width": 105,
         "height": 105,
         "rotationDegrees": 3.56,
@@ -751,8 +751,8 @@
         "height": 155
       },
       "placement": {
-        "x": 760.27,
-        "y": 662.89,
+        "x": 1305.46,
+        "y": -168.61,
         "width": 210,
         "height": 45,
         "rotationDegrees": -0.43,
@@ -895,8 +895,8 @@
         "height": 233
       },
       "placement": {
-        "x": 864.86,
-        "y": 801.3,
+        "x": 1134.92,
+        "y": -68.44,
         "width": 210,
         "height": 71,
         "rotationDegrees": -3.93,
@@ -911,8 +911,8 @@
         "height": 718
       },
       "placement": {
-        "x": -650.6,
-        "y": -245.53,
+        "x": -563.34,
+        "y": 15.12,
         "width": 150,
         "height": 150,
         "rotationDegrees": 5.45,
@@ -927,8 +927,8 @@
         "height": 538
       },
       "placement": {
-        "x": 571.92,
-        "y": 788.13,
+        "x": 927.32,
+        "y": 89.38,
         "width": 150,
         "height": 142,
         "rotationDegrees": 1.65,
@@ -943,8 +943,8 @@
         "height": 266
       },
       "placement": {
-        "x": 507.6,
-        "y": 644.24,
+        "x": 817.15,
+        "y": -415.85,
         "width": 150,
         "height": 55,
         "rotationDegrees": -10.3,
@@ -1039,8 +1039,8 @@
         "height": 146
       },
       "placement": {
-        "x": 1049.68,
-        "y": -141.39,
+        "x": 1059.93,
+        "y": -196.23,
         "width": 150,
         "height": 110,
         "rotationDegrees": 9.68,
@@ -1103,8 +1103,8 @@
         "height": 125
       },
       "placement": {
-        "x": 969.52,
-        "y": 387.25,
+        "x": 925.03,
+        "y": 382.63,
         "width": 150,
         "height": 66,
         "rotationDegrees": 13.75,
@@ -1151,8 +1151,8 @@
         "height": 353
       },
       "placement": {
-        "x": 1188.46,
-        "y": 289.84,
+        "x": 1110.13,
+        "y": 287.51,
         "width": 202,
         "height": 210,
         "rotationDegrees": -6.87,
@@ -1215,8 +1215,8 @@
         "height": 277
       },
       "placement": {
-        "x": 499.46,
-        "y": -278.78,
+        "x": 647.27,
+        "y": -277.69,
         "width": 150,
         "height": 115,
         "rotationDegrees": 13.24,
@@ -1247,8 +1247,8 @@
         "height": 463
       },
       "placement": {
-        "x": 1242.25,
-        "y": -167.51,
+        "x": 211.95,
+        "y": -5.5,
         "width": 107,
         "height": 150,
         "rotationDegrees": 10.61,
@@ -1279,8 +1279,8 @@
         "height": 466
       },
       "placement": {
-        "x": 1002.54,
-        "y": 612.64,
+        "x": 1264.64,
+        "y": -303.41,
         "width": 150,
         "height": 97,
         "rotationDegrees": -1.77,
@@ -1295,8 +1295,8 @@
         "height": 565
       },
       "placement": {
-        "x": 1184.02,
-        "y": 508.85,
+        "x": -553.47,
+        "y": -233.3,
         "width": 150,
         "height": 118,
         "rotationDegrees": -12.75,
@@ -1343,8 +1343,8 @@
         "height": 619
       },
       "placement": {
-        "x": 1086.48,
-        "y": -711.9,
+        "x": 1039.11,
+        "y": -537.85,
         "width": 120,
         "height": 150,
         "rotationDegrees": 7.42,
