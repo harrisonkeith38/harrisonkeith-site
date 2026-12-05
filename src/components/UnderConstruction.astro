@@ -18,22 +18,29 @@ import '../styles/global.css';
     <title>Harrison Keith · Under construction</title>
     <meta name="description" content="This site is being rebuilt. Back soon." />
   </head>
-  <body class="min-h-screen flex flex-col text-carbon font-sans bg-topography">
-    <main class="flex-grow grid place-items-center px-6 py-16">
-      <div class="w-full max-w-xl text-center">
-        <img src="/brand/hk-lockup.png" alt="Harrison Keith" width="847" height="321" class="w-56 h-auto mx-auto" />
+  <body class="text-carbon font-sans bg-topography">
+    <main class="stage grid place-items-center px-6">
+      <div class="w-full max-w-md text-center">
+        <img src="/brand/hk-lockup.png" alt="Harrison Keith" width="847" height="321" class="logo h-auto mx-auto" />
 
-        <div class="tape mt-12" aria-hidden="true"></div>
+        <div class="tape mt-[clamp(1rem,4vh,2rem)]" aria-hidden="true"></div>
 
-        <h1 class="mt-10 font-display font-extrabold uppercase text-3xl sm:text-5xl leading-tight">Under construction</h1>
+        <h1 class="mt-[clamp(1rem,4vh,2rem)] font-display font-extrabold uppercase text-2xl sm:text-4xl leading-tight">Under construction</h1>
 
-        <p class="mt-6 text-lg">Something better is on the way. Back soon.</p>
+        <p class="mt-[clamp(0.75rem,3vh,1.5rem)] text-base sm:text-lg">Something better is on the way. Back soon.</p>
 
-        <div class="tape mt-12" aria-hidden="true"></div>
+        <div class="tape mt-[clamp(1rem,4vh,2rem)]" aria-hidden="true"></div>
       </div>
     </main>
   </body>
 </html>
+
+<style is:global>
+  /* The page is one screen and does not scroll. */
+  html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+  .stage { height: 100vh; height: 100dvh; }
+  .logo { width: clamp(7rem, 22vh, 11rem); }
+</style>
 
 <style>
   /* caution tape at the -12 degree angle of the HK mark */
